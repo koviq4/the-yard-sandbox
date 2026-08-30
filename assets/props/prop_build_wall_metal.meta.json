@@ -1,0 +1,27 @@
+{
+  "id": "prop_build_wall_metal",
+  "display_name": "Steel Wall Panel",
+  "family": "build",
+  "mesh": "res://assets/props/prop_build_wall_metal.glb",
+  "material": "metal",
+  "mass": 473.738,
+  "volume": 0.197391,
+  "density": 2400.0,
+  "tris": 168,
+  "size": [
+    2.0,
+    2.75,
+    0.25
+  ],
+  "half_height": 1.375,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      2.0,
+      2.75,
+      0.25
+    ]
+  },
+  "notes": "2.00 x 2.75 m box-frame panel, 4 mm profiled sheet with 4 top-hat ribs a face"
+}

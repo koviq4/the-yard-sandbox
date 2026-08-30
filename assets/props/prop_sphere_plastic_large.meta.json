@@ -1,0 +1,25 @@
+{
+  "id": "prop_sphere_plastic_large",
+  "display_name": "Large Plastic Ball",
+  "family": "sphere",
+  "mesh": "res://assets/props/prop_sphere_plastic_large.glb",
+  "material": "plastic",
+  "mass": 120.895,
+  "volume": 0.377796,
+  "density": 320.0,
+  "tris": 1520,
+  "size": [
+    0.9,
+    0.9,
+    0.9
+  ],
+  "half_height": 0.45,
+  "origin": "center",
+  "collision": {
+    "shape": "sphere",
+    "radius": 0.45
+  },
+  "notes": "solid ball, 900 mm diameter; the faceted mesh volume is a hair under a true sphere",
+  "tint": "#3d6ec9",
+  "tint_name": "blue"
+}

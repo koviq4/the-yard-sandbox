@@ -1,0 +1,27 @@
+{
+  "id": "prop_crate_metal_long",
+  "display_name": "Long Steel Crate",
+  "family": "crate",
+  "mesh": "res://assets/props/prop_crate_metal_long.glb",
+  "material": "metal",
+  "mass": 296.88,
+  "volume": 0.1237,
+  "density": 2400.0,
+  "tris": 360,
+  "size": [
+    1.8,
+    0.9,
+    0.9
+  ],
+  "half_height": 0.45,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      1.8,
+      0.9,
+      0.9
+    ]
+  },
+  "notes": "welded angle frame, 10 mm panels, swaged side ribs"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "prop_barrel_metal",
+  "display_name": "Steel Drum",
+  "family": "barrel",
+  "mesh": "res://assets/props/prop_barrel_metal.glb",
+  "material": "metal",
+  "mass": 82.776,
+  "volume": 0.03449,
+  "density": 2400.0,
+  "tris": 1528,
+  "size": [
+    0.6448,
+    0.88,
+    0.6448
+  ],
+  "half_height": 0.44,
+  "origin": "center",
+  "collision": {
+    "shape": "cylinder",
+    "radius": 0.29,
+    "height": 0.88
+  },
+  "notes": "12 mm shell, rolled rim both ends, 3 rolling hoops"
+}

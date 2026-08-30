@@ -1,0 +1,27 @@
+{
+  "id": "prop_girder_metal",
+  "display_name": "Steel Girder",
+  "family": "girder",
+  "mesh": "res://assets/props/prop_girder_metal.glb",
+  "material": "metal",
+  "mass": 124.636,
+  "volume": 0.051932,
+  "density": 2400.0,
+  "tris": 900,
+  "size": [
+    4.0,
+    0.2,
+    0.2
+  ],
+  "half_height": 0.1,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      4.0,
+      0.2,
+      0.2
+    ]
+  },
+  "notes": "I-section, 18 mm root fillets, 4 stiffener bays, 12 mm bulb flat standing 66 mm out of each web face; box collider on the section envelope"
+}

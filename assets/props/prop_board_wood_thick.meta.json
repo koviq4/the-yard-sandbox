@@ -1,0 +1,27 @@
+{
+  "id": "prop_board_wood_thick",
+  "display_name": "Heavy Timber",
+  "family": "plank",
+  "mesh": "res://assets/props/prop_board_wood_thick.glb",
+  "material": "wood",
+  "mass": 46.08,
+  "volume": 0.096,
+  "density": 480.0,
+  "tris": 12,
+  "size": [
+    2.0,
+    0.12,
+    0.4
+  ],
+  "half_height": 0.06,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      2.0,
+      0.12,
+      0.4
+    ]
+  },
+  "notes": "sawn beam stock - thick enough to build a deck out of"
+}

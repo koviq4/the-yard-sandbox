@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cenvpanel001"]
+
+; The environment panel — F4, and a row in the spawn menu's tab column. A bare
+; Node, like the controls card: it builds its own CanvasLayer and its own drawn
+; Control in _ready(), because §8 asks for one shared look and this UI draws
+; every glyph itself through UiFont rather than through Godot's theme.
+[ext_resource type="Script" path="res://scripts/ui/env_panel.gd" id="1_env_panel"]
+
+[node name="EnvPanel" type="Node"]
+script = ExtResource("1_env_panel")

@@ -1,0 +1,27 @@
+{
+  "id": "prop_build_wall_half",
+  "display_name": "Half Wall Panel",
+  "family": "build",
+  "mesh": "res://assets/props/prop_build_wall_half.glb",
+  "material": "wood",
+  "mass": 105.773,
+  "volume": 0.220359,
+  "density": 480.0,
+  "tris": 84,
+  "size": [
+    1.0,
+    2.75,
+    0.25
+  ],
+  "half_height": 1.375,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      1.0,
+      2.75,
+      0.25
+    ]
+  },
+  "notes": "one module wide - the piece that closes a 1 m gap"
+}

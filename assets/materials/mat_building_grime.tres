@@ -1,0 +1,25 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; SPLASH-BACK GRIME on the white buildings, immediately above the base course.
+;
+; §3 forbids inventing hues and allows shades derived from the palette, so this
+; is mat_building_wall's albedo scaled — same neutral, slightly less blue than
+; the wall (dirt is warm), nothing else changed. It is a MATERIAL touch on a
+; wave that is otherwise pure geometry, and it is here because a visual critic
+; named "grime at the ground junction" as the one legitimate material item on
+; the white walls.
+;
+; DELIBERATELY SUBTLE, AND CALIBRATED, NOT PICKED BY EYE. mat_building_wall
+; renders rgb(224,226,221) on a sunlit +Z face (palette_audit measures it every
+; run). This one is set so the same face renders about 18-22/255 darker — far
+; enough below to read as a stain and to clear critic_surfaces' 10/255 relief
+; threshold with room to spare, near enough that the wall's MEAN stays inside
+; §3's 26/255 envelope with the band in frame. Do not darken it further without
+; re-running palette_audit AND critic_surfaces: both bite on this number from
+; opposite directions.
+
+[resource]
+resource_name = "mat_building_grime"
+albedo_color = Color(0.8420, 0.8420, 0.8302, 1)
+roughness = 0.85
+metallic = 0.0

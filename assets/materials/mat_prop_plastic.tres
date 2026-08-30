@@ -1,0 +1,36 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+; Shared prop material — PLASTIC. Base hue is §3's red #c94f3d; the blue and
+; yellow variants are instance overrides of albedo_color on this one resource,
+; and so is every colour the Colour tool paints (§9).
+;
+; §5: "smooth, roughness 0.3, saturated; barrels get a molded seam line". The
+; SEAM IS GEOMETRY — props_containers.drum() raises two real parting beads 180
+; degrees apart, because a mould has two halves and a tiling texture cannot know
+; where they are (the reasoning is written out in prop_textures.py's plastic
+; section). What these maps carry is what a moulded surface has EVERYWHERE:
+; mould stipple, gate flow, masterbatch pigment mottle, UV chalking and stress
+; scuffs, at 1024 px/m over a 0.5 m tile.
+;
+; uv1_scale 2.0 = a 0.5 m tile, because props_lib.unwrap_box() gives every prop
+; 1 UV unit per metre. Plastic is the one kind on a half-metre tile: a drum is
+; 0.6 m across and a cone 0.36 m, so a 1 m tile would show a quarter of its
+; variety on the props that wear it most.
+;
+; albedo_color is the §3 hex divided by the albedo texture's 0.80 linear mean
+; and re-encoded — see the long note in mat_prop_wood.tres, and Props.TEXTURE_GAIN.
+
+[ext_resource type="Texture2D" path="res://assets/textures/prop_plastic_albedo.png" id="1_alb"]
+[ext_resource type="Texture2D" path="res://assets/textures/prop_plastic_normal.png" id="2_nrm"]
+
+[resource]
+resource_name = "mat_prop_plastic"
+albedo_color = Color(0.87040, 0.34534, 0.26789, 1)
+albedo_texture = ExtResource("1_alb")
+roughness = 0.3
+metallic = 0.0
+normal_enabled = true
+normal_texture = ExtResource("2_nrm")
+normal_scale = 0.9
+texture_filter = 5
+uv1_scale = Vector3(2, 2, 2)

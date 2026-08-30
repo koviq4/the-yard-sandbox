@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; The viewmodel's rubber grips - §3 dev registration #4a4c52, the darkest value
+; the bible names outside the screenshot-room exception. Matte, and carrying the
+; same emission FLOOR as mat_viewmodel_body.tres for the same reason: unlit, in
+; an SSAO crease, 0.2 m from the camera, this material would otherwise fall
+; below §2.4's #1f2126 in frames that have nothing to do with the tool.
+
+[resource]
+resource_name = "mat_viewmodel_grip"
+albedo_color = Color(0.2902, 0.29804, 0.32157, 1)
+roughness = 0.9
+metallic = 0.0
+specular_mode = 2
+emission_enabled = true
+emission = Color(0.2902, 0.29804, 0.32157, 1)
+emission_energy_multiplier = 0.8

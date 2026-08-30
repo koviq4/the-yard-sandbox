@@ -1,0 +1,31 @@
+{
+  "id": "prop_barrel_explosive",
+  "display_name": "Sealed Pressure Drum",
+  "family": "barrel",
+  "mesh": "res://assets/props/prop_barrel_explosive.glb",
+  "material": "metal",
+  "mass": 109.914,
+  "volume": 0.045798,
+  "density": 2400.0,
+  "tris": 1780,
+  "size": [
+    0.672,
+    0.97,
+    0.672
+  ],
+  "half_height": 0.485,
+  "origin": "center",
+  "collision": {
+    "shape": "cylinder",
+    "radius": 0.3,
+    "height": 0.92,
+    "offset": [
+      0.0,
+      -0.025,
+      -0.0
+    ]
+  },
+  "notes": "painted steel pressure drum - filler collar + bung boss on the lid; the 'do not shoot this' one for the entities wave",
+  "tint": "#c94f3d",
+  "tint_name": "red"
+}

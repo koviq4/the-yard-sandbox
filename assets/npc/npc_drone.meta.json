@@ -1,0 +1,57 @@
+{
+  "id": "npc_drone",
+  "display_name": "Hostile Drone",
+  "mesh": "res://assets/npc/npc_drone.glb",
+  "material": "metal",
+  "mass": 6.65,
+  "tris": 1624,
+  "size": [
+    0.7584,
+    0.2805,
+    0.7584
+  ],
+  "half_height": 0.14025,
+  "origin": "center",
+  "collision": {
+    "shape": "cylinder",
+    "radius": 0.488,
+    "height": 0.29,
+    "offset": [
+      -0.0025,
+      0.02025,
+      0.0025
+    ]
+  },
+  "shared_materials": {
+    "metal": "res://assets/materials/mat_prop_metal.tres"
+  },
+  "mass_breakdown": [
+    "metal 6.44 kg (1.0727 m2 x 2.5 mm shell)",
+    "rotor 0.11 kg (0.00010 m3 solid)",
+    "hazard 0.06 kg (0.00020 m3 solid)",
+    "eye 0.04 kg (0.00012 m3 solid)"
+  ],
+  "notes": "A four-rotor sentry drone. Faces Godot -Z. The `eye` group is the one lit surface; the brain brightens it while the drone winds up. Knocking it out of the air is ordinary physics: it is a RigidBody3D in group `prop` like everything else.",
+  "surfaces": [
+    "metal",
+    "rotor",
+    "hazard",
+    "eye"
+  ],
+  "lit_surface": "eye",
+  "eye": [
+    0.0,
+    0.0,
+    -0.208
+  ],
+  "muzzle": [
+    0.0,
+    0.0,
+    -0.22499999999999998
+  ],
+  "rotor_ring": 0.38,
+  "patrol_height": 4.2,
+  "health": 100.0,
+  "blast_radius": 2.6,
+  "blast_strength": 520.0
+}

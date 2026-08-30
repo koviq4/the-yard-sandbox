@@ -1,0 +1,27 @@
+{
+  "id": "prop_build_floor",
+  "display_name": "Floor Deck",
+  "family": "build",
+  "mesh": "res://assets/props/prop_build_floor.glb",
+  "material": "wood",
+  "mass": 144.0,
+  "volume": 0.3,
+  "density": 480.0,
+  "tris": 72,
+  "size": [
+    2.0,
+    0.25,
+    2.0
+  ],
+  "half_height": 0.125,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      2.0,
+      0.25,
+      2.0
+    ]
+  },
+  "notes": "2.00 x 2.00 m deck: 5 joists at 500 mm centres under 50 mm boards"
+}

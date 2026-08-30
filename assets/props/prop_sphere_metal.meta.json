@@ -1,0 +1,23 @@
+{
+  "id": "prop_sphere_metal",
+  "display_name": "Steel Ball",
+  "family": "sphere",
+  "mesh": "res://assets/props/prop_sphere_metal.glb",
+  "material": "metal",
+  "mass": 155.472,
+  "volume": 0.06478,
+  "density": 2400.0,
+  "tris": 1520,
+  "size": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "half_height": 0.25,
+  "origin": "center",
+  "collision": {
+    "shape": "sphere",
+    "radius": 0.25
+  },
+  "notes": "solid; faceted mesh volume, so mass is a hair under a true sphere"
+}

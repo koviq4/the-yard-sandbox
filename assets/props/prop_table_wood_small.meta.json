@@ -1,0 +1,89 @@
+{
+  "id": "prop_table_wood_small",
+  "display_name": "Small Table",
+  "family": "furniture",
+  "mesh": "res://assets/props/prop_table_wood_small.glb",
+  "material": "wood",
+  "mass": 25.628,
+  "volume": 0.053392,
+  "density": 480.0,
+  "tris": 108,
+  "size": [
+    0.9,
+    0.72,
+    0.9
+  ],
+  "half_height": 0.36,
+  "origin": "center",
+  "collision": {
+    "shape": "compound",
+    "parts": [
+      {
+        "shape": "box",
+        "size": [
+          0.9,
+          0.04,
+          0.9
+        ],
+        "offset": [
+          0.0,
+          0.34,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.06,
+          0.68,
+          0.06
+        ],
+        "offset": [
+          -0.38,
+          -0.02,
+          0.38
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.06,
+          0.68,
+          0.06
+        ],
+        "offset": [
+          -0.38,
+          -0.02,
+          -0.38
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.06,
+          0.68,
+          0.06
+        ],
+        "offset": [
+          0.38,
+          -0.02,
+          0.38
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.06,
+          0.68,
+          0.06
+        ],
+        "offset": [
+          0.38,
+          -0.02,
+          -0.38
+        ]
+      }
+    ]
+  },
+  "notes": "top + 4 legs + apron rails"
+}

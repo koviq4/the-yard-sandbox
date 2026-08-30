@@ -1,0 +1,47 @@
+{
+  "id": "tool_dynamite",
+  "display_name": "Dynamite",
+  "mesh": "res://assets/entities/tool_dynamite.glb",
+  "material": "plastic",
+  "mass": 2.312,
+  "tris": 1456,
+  "size": [
+    0.27,
+    0.141,
+    0.141
+  ],
+  "half_height": 0.0705,
+  "origin": "center",
+  "collision": {
+    "shape": "cylinder",
+    "radius": 0.0705,
+    "height": 0.21,
+    "rot": [
+      0.0,
+      0.0,
+      90.0
+    ],
+    "offset": [
+      -0.03,
+      0.0,
+      -0.0
+    ]
+  },
+  "shared_materials": {
+    "plastic_r": "res://assets/materials/mat_prop_plastic.tres",
+    "cord": "res://assets/materials/mat_rope.tres"
+  },
+  "mass_breakdown": [
+    "plastic_r 2.21 kg (0.00201 m3 solid)",
+    "rubber 0.10 kg (0.00009 m3 solid)",
+    "cord 0.00 kg (0.00000 m3 solid)"
+  ],
+  "notes": "7-stick hex bundle, two strapping bands, fuse tip at +X",
+  "fuse_local": [
+    0.135,
+    0.0,
+    0.0
+  ],
+  "radius": 0.0705,
+  "length": 0.21
+}

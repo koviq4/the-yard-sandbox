@@ -1,0 +1,102 @@
+{
+  "id": "prop_chair_wood",
+  "display_name": "Wooden Chair",
+  "family": "furniture",
+  "mesh": "res://assets/props/prop_chair_wood.glb",
+  "material": "wood",
+  "mass": 8.534,
+  "volume": 0.01778,
+  "density": 480.0,
+  "tris": 108,
+  "size": [
+    0.45,
+    0.89,
+    0.45
+  ],
+  "half_height": 0.445,
+  "origin": "center",
+  "collision": {
+    "shape": "compound",
+    "parts": [
+      {
+        "shape": "box",
+        "size": [
+          0.45,
+          0.04,
+          0.45
+        ],
+        "offset": [
+          0.0,
+          -0.025,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.45,
+          0.45,
+          0.085
+        ],
+        "offset": [
+          0.0,
+          0.22,
+          -0.2
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.05,
+          0.4,
+          0.05
+        ],
+        "offset": [
+          -0.2,
+          -0.245,
+          0.2
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.05,
+          0.4,
+          0.05
+        ],
+        "offset": [
+          -0.2,
+          -0.245,
+          -0.2
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.05,
+          0.4,
+          0.05
+        ],
+        "offset": [
+          0.2,
+          -0.245,
+          0.2
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.05,
+          0.4,
+          0.05
+        ],
+        "offset": [
+          0.2,
+          -0.245,
+          -0.2
+        ]
+      }
+    ]
+  },
+  "notes": "seat + 4 legs + slatted back; compound collider so you can wedge things between the legs"
+}

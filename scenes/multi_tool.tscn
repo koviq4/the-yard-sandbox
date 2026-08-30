@@ -1,0 +1,130 @@
+[gd_scene load_steps=29 format=3 uid="uid://cyardmultitool1"]
+
+; THE MULTI-TOOL and its tool modes. Hangs off the player's
+; Head/Camera3D/ToolMount next to the Grip Beam; ToolMount is the ToolManager
+; and gathers every SandboxTool under itself, in tree order.
+;
+; ADDING ONE OF THE EIGHT REMAINING TOOLS IS EXACTLY THIS: write a SandboxTool
+; subclass in scripts/tools/, add a Node3D child here with that script on it,
+; run tools/bin/import.sh. Nothing in tool_manager.gd, multi_tool.gd or the HUD
+; needs to know it exists — the manager finds it, the device puts its name on the
+; screen, the HUD shows its hint and its first setting, and the ghost and the zap
+; are already wired.
+;
+; The order of these children IS the order the mouse wheel and [ ] cycle through.
+; Like grip_beam.tscn this scene is deliberately thin: the viewmodel pose lives
+; in multi_tool.gd next to the argument for it, not in a serialised matrix.
+
+[ext_resource type="Script" path="res://scripts/tools/multi_tool.gd" id="1_mt"]
+[ext_resource type="PackedScene" path="res://assets/viewmodels/viewmodel_multitool.glb" id="2_vm"]
+[ext_resource type="Script" path="res://scripts/tools/weld_tool.gd" id="3_weld"]
+[ext_resource type="Script" path="res://scripts/tools/rope_tool.gd" id="4_rope"]
+[ext_resource type="Script" path="res://scripts/tools/axis_tool.gd" id="5_axis"]
+[ext_resource type="Script" path="res://scripts/tools/ballsocket_tool.gd" id="6_ball"]
+[ext_resource type="Script" path="res://scripts/tools/nocollide_tool.gd" id="7_nocol"]
+[ext_resource type="Script" path="res://scripts/tools/remove_tool.gd" id="8_rem"]
+[ext_resource type="Script" path="res://scripts/tools/wheel_tool.gd" id="9_wheel"]
+[ext_resource type="Script" path="res://scripts/tools/thruster_tool.gd" id="10_thrust"]
+[ext_resource type="Script" path="res://scripts/tools/balloon_tool.gd" id="11_balloon"]
+[ext_resource type="Script" path="res://scripts/tools/button_tool.gd" id="12_button"]
+[ext_resource type="Script" path="res://scripts/tools/dynamite_tool.gd" id="13_dyn"]
+[ext_resource type="Script" path="res://scripts/tools/colour_tool.gd" id="14_colour"]
+[ext_resource type="Script" path="res://scripts/tools/duplicator_tool.gd" id="15_dup"]
+[ext_resource type="Script" path="res://scripts/tools/wing_tool.gd" id="16_wing"]
+[ext_resource type="Script" path="res://scripts/tools/hover_tool.gd" id="17_hover"]
+[ext_resource type="Script" path="res://scripts/tools/elastic_tool.gd" id="18_elastic"]
+[ext_resource type="Script" path="res://scripts/tools/slider_tool.gd" id="19_slider"]
+[ext_resource type="Script" path="res://scripts/tools/pulley_tool.gd" id="20_pulley"]
+[ext_resource type="Script" path="res://scripts/tools/winch_tool.gd" id="21_winch"]
+[ext_resource type="Script" path="res://scripts/tools/upright_tool.gd" id="22_upright"]
+[ext_resource type="Script" path="res://scripts/tools/lamp_tool.gd" id="23_lamp"]
+[ext_resource type="Script" path="res://scripts/tools/emitter_tool.gd" id="24_emit"]
+[ext_resource type="Script" path="res://scripts/tools/trail_tool.gd" id="25_trail"]
+[ext_resource type="Script" path="res://scripts/tools/ignite_tool.gd" id="26_ignite"]
+[ext_resource type="Script" path="res://scripts/tools/camera_tool.gd" id="27_cam"]
+[ext_resource type="Script" path="res://scripts/tools/physics_tool.gd" id="28_phys"]
+
+[node name="MultiTool" type="Node3D"]
+script = ExtResource("1_mt")
+
+[node name="Rig" type="Node3D" parent="."]
+
+[node name="Model" parent="Rig" instance=ExtResource("2_vm")]
+
+[node name="WeldTool" type="Node3D" parent="."]
+script = ExtResource("3_weld")
+
+[node name="RopeTool" type="Node3D" parent="."]
+script = ExtResource("4_rope")
+
+[node name="AxisTool" type="Node3D" parent="."]
+script = ExtResource("5_axis")
+
+[node name="BallSocketTool" type="Node3D" parent="."]
+script = ExtResource("6_ball")
+
+[node name="NoCollideTool" type="Node3D" parent="."]
+script = ExtResource("7_nocol")
+
+[node name="ElasticTool" type="Node3D" parent="."]
+script = ExtResource("18_elastic")
+
+[node name="SliderTool" type="Node3D" parent="."]
+script = ExtResource("19_slider")
+
+[node name="PulleyTool" type="Node3D" parent="."]
+script = ExtResource("20_pulley")
+
+[node name="WinchTool" type="Node3D" parent="."]
+script = ExtResource("21_winch")
+
+[node name="UprightTool" type="Node3D" parent="."]
+script = ExtResource("22_upright")
+
+[node name="WheelTool" type="Node3D" parent="."]
+script = ExtResource("9_wheel")
+
+[node name="ThrusterTool" type="Node3D" parent="."]
+script = ExtResource("10_thrust")
+
+[node name="BalloonTool" type="Node3D" parent="."]
+script = ExtResource("11_balloon")
+
+[node name="WingTool" type="Node3D" parent="."]
+script = ExtResource("16_wing")
+
+[node name="HoverTool" type="Node3D" parent="."]
+script = ExtResource("17_hover")
+
+[node name="LampTool" type="Node3D" parent="."]
+script = ExtResource("23_lamp")
+
+[node name="EmitterTool" type="Node3D" parent="."]
+script = ExtResource("24_emit")
+
+[node name="TrailTool" type="Node3D" parent="."]
+script = ExtResource("25_trail")
+
+[node name="IgniteTool" type="Node3D" parent="."]
+script = ExtResource("26_ignite")
+
+[node name="CameraTool" type="Node3D" parent="."]
+script = ExtResource("27_cam")
+
+[node name="ButtonTool" type="Node3D" parent="."]
+script = ExtResource("12_button")
+
+[node name="DynamiteTool" type="Node3D" parent="."]
+script = ExtResource("13_dyn")
+
+[node name="PhysicsTool" type="Node3D" parent="."]
+script = ExtResource("28_phys")
+
+[node name="ColourTool" type="Node3D" parent="."]
+script = ExtResource("14_colour")
+
+[node name="DuplicatorTool" type="Node3D" parent="."]
+script = ExtResource("15_dup")
+
+[node name="RemoveTool" type="Node3D" parent="."]
+script = ExtResource("8_rem")

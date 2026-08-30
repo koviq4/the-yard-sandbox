@@ -1,0 +1,26 @@
+{
+  "id": "prop_bollard_plastic",
+  "display_name": "Delineator Post",
+  "family": "road",
+  "mesh": "res://assets/props/prop_bollard_plastic.glb",
+  "material": "plastic",
+  "mass": 3.005,
+  "volume": 0.009389,
+  "density": 320.0,
+  "tris": 388,
+  "size": [
+    0.144,
+    0.9,
+    0.144
+  ],
+  "half_height": 0.45,
+  "origin": "center",
+  "collision": {
+    "shape": "cylinder",
+    "radius": 0.072,
+    "height": 0.9
+  },
+  "notes": "tube post, raised band, capped top",
+  "tint": "#d9b83a",
+  "tint_name": "yellow"
+}

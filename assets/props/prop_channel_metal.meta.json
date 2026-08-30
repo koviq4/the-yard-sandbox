@@ -1,0 +1,27 @@
+{
+  "id": "prop_channel_metal",
+  "display_name": "Steel Channel",
+  "family": "girder",
+  "mesh": "res://assets/props/prop_channel_metal.glb",
+  "material": "metal",
+  "mass": 26.202,
+  "volume": 0.010917,
+  "density": 2400.0,
+  "tris": 344,
+  "size": [
+    3.02,
+    0.21,
+    0.12
+  ],
+  "half_height": 0.105,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      3.02,
+      0.18,
+      0.09
+    ]
+  },
+  "notes": "180 x 90 mm channel, 9 mm wall, 9 mm root fillets, 3 stiffener bays, welded end plates"
+}

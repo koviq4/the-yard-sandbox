@@ -1,0 +1,27 @@
+{
+  "id": "prop_build_wall",
+  "display_name": "Wall Panel",
+  "family": "build",
+  "mesh": "res://assets/props/prop_build_wall.glb",
+  "material": "wood",
+  "mass": 192.634,
+  "volume": 0.401321,
+  "density": 480.0,
+  "tris": 108,
+  "size": [
+    2.0,
+    2.75,
+    0.25
+  ],
+  "half_height": 1.375,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      2.0,
+      2.75,
+      0.25
+    ]
+  },
+  "notes": "2.00 x 2.75 m stud-framed panel, 18 mm sheathing recessed into a proud 60 mm frame"
+}

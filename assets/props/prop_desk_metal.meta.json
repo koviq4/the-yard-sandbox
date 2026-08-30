@@ -1,0 +1,63 @@
+{
+  "id": "prop_desk_metal",
+  "display_name": "Steel Desk",
+  "family": "furniture",
+  "mesh": "res://assets/props/prop_desk_metal.glb",
+  "material": "metal",
+  "mass": 124.987,
+  "volume": 0.052078,
+  "density": 2400.0,
+  "tris": 84,
+  "size": [
+    1.4,
+    0.75,
+    0.7
+  ],
+  "half_height": 0.375,
+  "origin": "center",
+  "collision": {
+    "shape": "compound",
+    "parts": [
+      {
+        "shape": "box",
+        "size": [
+          1.4,
+          0.025,
+          0.7
+        ],
+        "offset": [
+          0.0,
+          0.3625,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.42,
+          0.725,
+          0.636
+        ],
+        "offset": [
+          0.47,
+          -0.0125,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.02,
+          0.665,
+          0.64
+        ],
+        "offset": [
+          -0.68,
+          -0.0125,
+          -0.0
+        ]
+      }
+    ]
+  },
+  "notes": "sheet-steel carcass pedestal one end, panel leg the other"
+}

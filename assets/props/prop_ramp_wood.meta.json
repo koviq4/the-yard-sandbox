@@ -1,0 +1,22 @@
+{
+  "id": "prop_ramp_wood",
+  "display_name": "Wooden Ramp",
+  "family": "ramp",
+  "mesh": "res://assets/props/prop_ramp_wood.glb",
+  "material": "wood",
+  "mass": 192.0,
+  "volume": 0.4,
+  "density": 480.0,
+  "tris": 8,
+  "size": [
+    2.0,
+    0.4,
+    1.0
+  ],
+  "half_height": 0.2,
+  "origin": "center",
+  "collision": {
+    "shape": "convex"
+  },
+  "notes": "11.3 deg slope, rises toward local +X"
+}

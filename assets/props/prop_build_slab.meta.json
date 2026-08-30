@@ -1,0 +1,27 @@
+{
+  "id": "prop_build_slab",
+  "display_name": "Concrete Slab",
+  "family": "build",
+  "mesh": "res://assets/props/prop_build_slab.glb",
+  "material": "concrete",
+  "mass": 778.24,
+  "volume": 0.4096,
+  "density": 1900.0,
+  "tris": 84,
+  "size": [
+    2.0,
+    0.25,
+    2.0
+  ],
+  "half_height": 0.125,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      2.0,
+      0.25,
+      2.0
+    ]
+  },
+  "notes": "2.00 x 2.00 m ribbed precast slab, 50 mm deck on 200 mm downstands"
+}

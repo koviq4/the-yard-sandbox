@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; ROPE / CABLE — §3's `#d8d4c8` (the balloon string tone, the only cordage
+; colour the bible names). Used by the Rope tool's catenary mesh.
+; Roughness high, no metallic: it must read as fibre, not as wire (hard rule 5).
+
+[resource]
+resource_name = "mat_rope"
+albedo_color = Color(0.84706, 0.83137, 0.78431, 1)
+roughness = 0.92
+metallic = 0.0

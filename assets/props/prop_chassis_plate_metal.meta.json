@@ -1,0 +1,27 @@
+{
+  "id": "prop_chassis_plate_metal",
+  "display_name": "Chassis Plate",
+  "family": "vehicle",
+  "mesh": "res://assets/props/prop_chassis_plate_metal.glb",
+  "material": "metal",
+  "mass": 119.059,
+  "volume": 0.049608,
+  "density": 2400.0,
+  "tris": 84,
+  "size": [
+    1.8,
+    0.065,
+    1.0
+  ],
+  "half_height": 0.0325,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      1.8,
+      0.065,
+      1.0
+    ]
+  },
+  "notes": "25 mm deck, folded edges, 4 mounting bosses"
+}

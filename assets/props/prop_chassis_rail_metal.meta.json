@@ -1,0 +1,27 @@
+{
+  "id": "prop_chassis_rail_metal",
+  "display_name": "Chassis Rail",
+  "family": "vehicle",
+  "mesh": "res://assets/props/prop_chassis_rail_metal.glb",
+  "material": "metal",
+  "mass": 9.262,
+  "volume": 0.003859,
+  "density": 2400.0,
+  "tris": 28,
+  "size": [
+    2.4,
+    0.12,
+    0.08
+  ],
+  "half_height": 0.06,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      2.4,
+      0.12,
+      0.08
+    ]
+  },
+  "notes": "120 x 80 mm channel, 6 mm wall"
+}

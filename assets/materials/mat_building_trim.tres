@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Building trim / parapets / copings / base courses / window sills — #8a8d92.
+;
+; ROUGHNESS AND SPECULAR ARE SET BY §2.4, NOT BY TASTE. This material is the one
+; the white buildings use for every UPWARD-FACING surface, because
+; mat_building_wall on a sunlit horizontal renders past #f2f3f0 and hard rule 4
+; has no exception for it. That puts a lot of small horizontal trim faces (sill
+; caps, the base-course top, the cornice top, the parapet coping) into frames
+; that are looked at along the ground — and at a grazing view angle Schlick's
+; Fresnel term takes even a dim specular lobe to white.
+;
+; palette_audit measured exactly that: 185 pure-#ffffff pixels on `white_wall_west`
+; and a dozen on `white_wall_plaza_facing`, all of them on horizontal trim. The
+; albedo is untouched (§3 names it); roughness 0.70 -> 0.82 and specular
+; 0.50 -> 0.16 are what took those frames to zero. Painted concrete and folded
+; flashing are not glossy, so this is also the honest number.
+
+[resource]
+resource_name = "mat_building_trim"
+albedo_color = Color(0.54118, 0.55294, 0.57255, 1)
+roughness = 0.82
+metallic = 0.0
+metallic_specular = 0.16

@@ -1,0 +1,76 @@
+{
+  "id": "prop_build_window",
+  "display_name": "Window Panel",
+  "family": "build",
+  "mesh": "res://assets/props/prop_build_window.glb",
+  "material": "wood",
+  "mass": 160.963,
+  "volume": 0.33534,
+  "density": 480.0,
+  "tris": 192,
+  "size": [
+    2.0,
+    2.75,
+    0.25
+  ],
+  "half_height": 1.375,
+  "origin": "center",
+  "collision": {
+    "shape": "compound",
+    "parts": [
+      {
+        "shape": "box",
+        "size": [
+          0.5,
+          2.75,
+          0.25
+        ],
+        "offset": [
+          -0.75,
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.5,
+          2.75,
+          0.25
+        ],
+        "offset": [
+          0.75,
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          1.0,
+          0.75,
+          0.25
+        ],
+        "offset": [
+          0.0,
+          1.0,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          1.0,
+          1.0,
+          0.25
+        ],
+        "offset": [
+          0.0,
+          -0.875,
+          -0.0
+        ]
+      }
+    ]
+  },
+  "notes": "wall panel with a 1.00 x 1.00 m opening, sill at 1.00 m; collides as jambs, head and apron"
+}

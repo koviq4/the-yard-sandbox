@@ -1,0 +1,28 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; The white block. MUST RENDER AS #e8e8e2 on a SUNLIT VERTICAL face - which is
+; every face this material is ever used on (the walls' top faces are buried
+; under the roof plate and the sheds' under their trim caps).
+; PALETTE CALIBRATION. §3's hexes are what the player must SEE, so these albedo
+; numbers are NOT the palette hex - they are the hex divided by how much light a
+; surface of this orientation actually receives (measured, not modelled, by
+; tests/scenarios/palette_audit.gd). A lit horizontal reads ~1.30x its albedo
+; here; a lit vertical ~0.80x. The palette hex each material must RENDER as is
+; named on the line below.
+;
+; A lit vertical returns only ~0.75x its albedo (measured), and #e8e8e2 is
+; already near the top of the range, so this one runs close to white as a raw
+; number; the blue channel needs the most because the sun is warm (#fff4e0).
+;
+; The value is set by the PLAZA-FACING (+Z) face - the one a player actually
+; looks at, and the brightest orientation this material takes - not by the -X
+; face, which reads about 10/255 lower. It is capped by hard rule 4 rather than
+; by §3: at a grazing angle a near-white wall picks up enough sky specular to
+; cross #f2f3f0, so the ceiling, not the palette hex, is what sets the ceiling
+; on this number. palette_audit.gd asserts both ends on every frame.
+
+[resource]
+resource_name = "mat_building_wall"
+albedo_color = Color(0.9401, 0.9401, 0.9532, 1)
+roughness = 0.8
+metallic = 0.0

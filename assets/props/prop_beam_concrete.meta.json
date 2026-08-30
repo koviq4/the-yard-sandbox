@@ -1,0 +1,27 @@
+{
+  "id": "prop_beam_concrete",
+  "display_name": "Concrete Lintel",
+  "family": "girder",
+  "mesh": "res://assets/props/prop_beam_concrete.glb",
+  "material": "concrete",
+  "mass": 508.44,
+  "volume": 0.2676,
+  "density": 1900.0,
+  "tris": 28,
+  "size": [
+    3.0,
+    0.3,
+    0.3
+  ],
+  "half_height": 0.15,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      3.0,
+      0.3,
+      0.3
+    ]
+  },
+  "notes": "solid precast lintel, 20 mm chamfered arrises - the heavy end of the beam family"
+}

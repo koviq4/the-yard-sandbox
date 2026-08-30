@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+; The hot inner rod of the Grip Beam (§3 core #d0f0ff shading out to #3db8f2).
+; Stretched between the emitter ring and the grab point by
+; scripts/tools/grip_beam.gd; `energy` is driven at runtime so the beam brightens
+; with load, so the value here is only the resting level.
+;
+; Uniforms are LINEAR Vector3, never Color - see the header of beam.gdshader and
+; the 4.7 double-linearisation note in NOTES.md.
+
+[ext_resource type="Shader" path="res://assets/shaders/beam.gdshader" id="1_beam"]
+
+[resource]
+resource_name = "mat_beam_core"
+render_priority = 3
+shader = ExtResource("1_beam")
+shader_parameter/core_color = Vector3(0.63076, 0.87137, 1)
+shader_parameter/edge_color = Vector3(0.04667, 0.47932, 0.88792)
+shader_parameter/energy = 1.35   ; driven at runtime: 1.35 + 0.15 * load
+shader_parameter/falloff = 0.55
+shader_parameter/core_bias = 4.5
+shader_parameter/ripple_amount = 0.16
+shader_parameter/ripple_freq = 22.0
+shader_parameter/ripple_speed = 7.0

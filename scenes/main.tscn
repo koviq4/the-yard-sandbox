@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3 uid="uid://bmainyard0"]
+
+[ext_resource type="Script" path="res://scripts/world/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/atmosphere.tscn" id="2_atmos"]
+[ext_resource type="PackedScene" path="res://scenes/yard.tscn" id="3_yard"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="Atmosphere" parent="." instance=ExtResource("2_atmos")]
+
+[node name="Yard" parent="." instance=ExtResource("3_yard")]
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+
+[node name="PropRoot" type="Node3D" parent="."]

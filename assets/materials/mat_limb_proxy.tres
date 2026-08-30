@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+; The base material of a ragdoll limb's state shell. Adds zero, so the shell is
+; invisible until GripBeam puts mat_prop_state.tres on it as an overlay.
+; See assets/shaders/limb_proxy.gdshader.
+
+[ext_resource type="Shader" path="res://assets/shaders/limb_proxy.gdshader" id="1_limbproxy"]
+
+[resource]
+resource_name = "mat_limb_proxy"
+shader = ExtResource("1_limbproxy")

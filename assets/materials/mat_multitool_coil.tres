@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+; The Multi-Tool's side coil (§5: "a spinning side coil when fired"). EXTENDS the
+; Grip Beam's coil shader rather than duplicating it — same physical behaviour
+; (lit metal ring with a driven emission, never unshaded, specular disabled so a
+; grazing highlight 0.2 m from the lens cannot clip to #ffffff), different
+; palette entry: this coil is the §3 Multi-Tool zap `#f2d43d`, so the device and
+; the flash it makes are obviously the same machine.
+;
+; Idle sits on §3's plastic yellow `#d9b83a` well under glow_hdr_threshold 1.5 —
+; the coil reads live but does not bloom in a frame that is measuring the world.
+; Firing crossfades to `#f2d43d` at 2.6 and blooms, which is the whole visual
+; event of a tool going off. The hot colour is BLUE-starved, so the bloom it
+; feeds stays yellow and never reaches the pure white hard rule 4 forbids — the
+; same budget argument as beam.gdshader, on the other end of the spectrum.
+;
+; Uniforms are LINEAR Vector3, not Color. See NOTES.md.
+
+[ext_resource type="Shader" path="res://assets/shaders/viewmodel_coil.gdshader" id="1_coil"]
+
+[resource]
+resource_name = "mat_multitool_coil"
+shader = ExtResource("1_coil")
+shader_parameter/idle_color = Vector3(0.69390, 0.47936, 0.04232)
+shader_parameter/hot_color = Vector3(0.88788, 0.65842, 0.04666)
+shader_parameter/idle_energy = 0.50
+shader_parameter/hot_energy = 2.60
+shader_parameter/charge = 0.0
+shader_parameter/throb = 0.05

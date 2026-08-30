@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+; The soft outer sleeve of the Grip Beam - a wider tube around mat_beam_core,
+; pure §3 beam blue, low energy and a fast silhouette falloff so it reads as
+; light spilling off the rod rather than as a second rod.
+
+[ext_resource type="Shader" path="res://assets/shaders/beam.gdshader" id="1_beam"]
+
+[resource]
+resource_name = "mat_beam_halo"
+render_priority = 2
+shader = ExtResource("1_beam")
+shader_parameter/core_color = Vector3(0.04667, 0.47932, 0.88792)
+shader_parameter/edge_color = Vector3(0.04667, 0.47932, 0.88792)
+shader_parameter/energy = 1.2   ; driven at runtime: 1.2 + 0.5 * load
+shader_parameter/falloff = 2.6
+shader_parameter/core_bias = 8.0
+shader_parameter/ripple_amount = 0.1
+shader_parameter/ripple_freq = 13.0
+shader_parameter/ripple_speed = 5.0

@@ -1,0 +1,63 @@
+{
+  "id": "prop_bumper_metal",
+  "display_name": "Bumper Bar",
+  "family": "vehicle",
+  "mesh": "res://assets/props/prop_bumper_metal.glb",
+  "material": "metal",
+  "mass": 17.042,
+  "volume": 0.007101,
+  "density": 2400.0,
+  "tris": 52,
+  "size": [
+    1.4,
+    0.2,
+    0.24
+  ],
+  "half_height": 0.1,
+  "origin": "center",
+  "collision": {
+    "shape": "compound",
+    "parts": [
+      {
+        "shape": "box",
+        "size": [
+          1.4,
+          0.2,
+          0.1
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.07
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.1,
+          0.1,
+          0.14
+        ],
+        "offset": [
+          -0.45,
+          0.0,
+          -0.05
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.1,
+          0.1,
+          0.14
+        ],
+        "offset": [
+          0.45,
+          0.0,
+          -0.05
+        ]
+      }
+    ]
+  },
+  "notes": "200 x 100 mm channel + 2 stand-offs"
+}

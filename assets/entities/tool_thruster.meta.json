@@ -1,0 +1,39 @@
+{
+  "id": "tool_thruster",
+  "display_name": "Thruster",
+  "mesh": "res://assets/entities/tool_thruster.glb",
+  "material": "metal",
+  "mass": 6.785,
+  "tris": 884,
+  "size": [
+    0.34,
+    0.13,
+    0.13
+  ],
+  "half_height": 0.065,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      0.34,
+      0.13,
+      0.13
+    ]
+  },
+  "shared_materials": {
+    "metal": "res://assets/materials/mat_prop_metal.tres"
+  },
+  "mass_breakdown": [
+    "metal 6.47 kg (0.00270 m3 solid)",
+    "ember 0.32 kg (0.00013 m3 solid)"
+  ],
+  "notes": "bolted foot at -X, ember throat, hollow bell fires along +X",
+  "nozzle_local": [
+    0.17,
+    0.0,
+    0.0
+  ],
+  "length": 0.34,
+  "radius": 0.065,
+  "nozzle_radius": 0.05
+}

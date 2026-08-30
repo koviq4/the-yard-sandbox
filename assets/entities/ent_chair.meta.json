@@ -1,0 +1,87 @@
+{
+  "id": "ent_chair",
+  "display_name": "Chair",
+  "mesh": "res://assets/entities/ent_chair.glb",
+  "material": "wood",
+  "mass": 20.073,
+  "tris": 144,
+  "size": [
+    0.44,
+    0.9025,
+    0.42
+  ],
+  "half_height": 0.45125,
+  "origin": "center",
+  "collision": {
+    "shape": "compound",
+    "parts": [
+      {
+        "shape": "box",
+        "size": [
+          0.44,
+          0.055,
+          0.42
+        ],
+        "offset": [
+          0.0,
+          0.00375,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.44,
+          0.42,
+          0.075
+        ],
+        "offset": [
+          0.0,
+          0.24125,
+          0.1825
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.44,
+          0.4,
+          0.42
+        ],
+        "offset": [
+          0.0,
+          -0.25125,
+          -0.0
+        ]
+      }
+    ]
+  },
+  "shared_materials": {
+    "wood": "res://assets/materials/mat_prop_wood.tres"
+  },
+  "mass_breakdown": [
+    "wood 7.02 kg (0.01462 m3 solid)",
+    "frame 13.06 kg (0.00544 m3 solid)"
+  ],
+  "notes": "press E to sit, E or SPACE to get up",
+  "surfaces": [
+    "wood",
+    "frame"
+  ],
+  "interact": "sit",
+  "seat_at": [
+    0.0,
+    0.03125,
+    0.0
+  ],
+  "face_dir": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "dismount": [
+    0.75,
+    -0.45125,
+    0.3
+  ]
+}

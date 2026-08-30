@@ -1,0 +1,27 @@
+{
+  "id": "prop_plank_wood_long",
+  "display_name": "Long Plank",
+  "family": "plank",
+  "mesh": "res://assets/props/prop_plank_wood_long.glb",
+  "material": "wood",
+  "mass": 34.56,
+  "volume": 0.072,
+  "density": 480.0,
+  "tris": 12,
+  "size": [
+    4.0,
+    0.06,
+    0.3
+  ],
+  "half_height": 0.03,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      4.0,
+      0.06,
+      0.3
+    ]
+  },
+  "notes": "solid sawn board"
+}

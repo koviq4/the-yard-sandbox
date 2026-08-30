@@ -1,0 +1,45 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; THE SURFACE EVERY SOFT TOOL EFFECT IS DRAWN ON — the wing's tufts and tip
+; streamer (scripts/tools/wing_fx.gd) and the hoverball's height column and
+; downwash (scripts/tools/hover_fx.gd). ART_DIRECTION.md hard rule 6: "every
+; physics state is visible... if you can't SEE the state, it doesn't exist", and
+; the states these two tools are in — how hard a wing is lifting and whether the
+; flow over it has separated, what height a hoverball is holding and how hard it
+; is working — are otherwise numbers nobody can read at 40 metres.
+;
+; ONE resource for both, per §5's "extend, never duplicate-and-tweak": they are
+; the same KIND of surface (a soft two-sided ribbon that occludes rather than
+; adds) and they differ only in the vertex colours the drawers feed them.
+;
+; ALPHA-BLENDED AND NOT ADDITIVE, which is the opposite of every other thing a
+; tool draws. §4 reserves everything above glow_hdr_threshold 1.5 for "the Grip
+; Beam, tool zaps and thruster flames"; a wing is not on that list and must not
+; bloom. Tufts are little ribbons of fabric and a streamer is condensation —
+; both are things that OCCLUDE the sky behind them, exactly like the thruster's
+; smoke, so this is the same kind of surface as mat_thruster_smoke.tres rather
+; than the same kind as mat_tool_zap.tres.
+;
+; Unshaded: a 20 mm ribbon lit by the sun reads as a solid chip of plastic, and
+; the colour is carrying information (§3 clouds #f0f2f4 for attached flow, §3
+; thruster-flame ember #f25c3d for separated, §3 ghost blue #4a90d9 for the
+; hoverball's held height) which a lighting term would corrupt at exactly the
+; moment the wing is in shadow.
+;
+; cull_mode = 2 (DISABLED), for the reason mat_thruster_smoke.tres's header
+; records in full: these are two-sided ribbons built as quads whose winding
+; depends on which side of the wing the camera is on, and half of them were
+; being thrown away by the rasteriser when this was left at the default.
+;
+; Colour AND opacity arrive in vertex colour, so one resource covers every wing
+; and every hoverball in the world however many are in the air.
+
+[resource]
+resource_name = "mat_fx_ribbon"
+render_priority = 2
+transparency = 1
+shading_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 1)
+disable_receive_shadows = true

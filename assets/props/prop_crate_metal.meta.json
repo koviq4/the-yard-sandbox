@@ -1,0 +1,27 @@
+{
+  "id": "prop_crate_metal",
+  "display_name": "Steel Crate",
+  "family": "crate",
+  "mesh": "res://assets/props/prop_crate_metal.glb",
+  "material": "metal",
+  "mass": 222.72,
+  "volume": 0.0928,
+  "density": 2400.0,
+  "tris": 360,
+  "size": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "half_height": 0.5,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "notes": "welded angle frame, 10 mm panels, swaged side ribs"
+}

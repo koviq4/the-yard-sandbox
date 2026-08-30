@@ -1,0 +1,29 @@
+{
+  "id": "prop_pipe_metal",
+  "display_name": "Steel Pipe",
+  "family": "pipe",
+  "mesh": "res://assets/props/prop_pipe_metal.glb",
+  "material": "metal",
+  "mass": 63.512,
+  "volume": 0.026464,
+  "density": 2400.0,
+  "tris": 768,
+  "size": [
+    2.0,
+    0.364,
+    0.364
+  ],
+  "half_height": 0.182,
+  "origin": "center",
+  "collision": {
+    "shape": "cylinder",
+    "radius": 0.16,
+    "height": 2.0,
+    "rot": [
+      0.0,
+      0.0,
+      90.0
+    ]
+  },
+  "notes": "320 mm bore, 12 mm wall, flanged ends, mid-span coupling collar"
+}

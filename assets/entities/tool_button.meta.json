@@ -1,0 +1,44 @@
+{
+  "id": "tool_button",
+  "display_name": "Button",
+  "mesh": "res://assets/entities/tool_button.glb",
+  "material": "metal",
+  "mass": 4.46,
+  "tris": 472,
+  "size": [
+    0.1,
+    0.2,
+    0.2
+  ],
+  "half_height": 0.1,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      0.1,
+      0.2,
+      0.2
+    ]
+  },
+  "shared_materials": {
+    "metal": "res://assets/materials/mat_prop_metal.tres"
+  },
+  "mass_breakdown": [
+    "metal 4.24 kg (0.00177 m3 solid)",
+    "zap 0.22 kg (0.00009 m3 solid)"
+  ],
+  "notes": "housing only: flange at -X, bored recess at +X; Godot makes the cap",
+  "cap_local": [
+    0.02,
+    0.0,
+    0.0
+  ],
+  "cap_radius": 0.052,
+  "cap_height": 0.03,
+  "cap_travel": 0.014,
+  "face_local": [
+    0.064,
+    0.0,
+    0.0
+  ]
+}

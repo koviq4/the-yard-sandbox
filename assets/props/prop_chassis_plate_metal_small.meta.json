@@ -1,0 +1,27 @@
+{
+  "id": "prop_chassis_plate_metal_small",
+  "display_name": "Small Chassis Plate",
+  "family": "vehicle",
+  "mesh": "res://assets/props/prop_chassis_plate_metal_small.glb",
+  "material": "metal",
+  "mass": 66.355,
+  "volume": 0.027648,
+  "density": 2400.0,
+  "tris": 84,
+  "size": [
+    1.2,
+    0.065,
+    0.8
+  ],
+  "half_height": 0.0325,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      1.2,
+      0.065,
+      0.8
+    ]
+  },
+  "notes": "25 mm deck, folded edges, 4 mounting bosses"
+}

@@ -1,0 +1,39 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; THE GREY SMOKE PUFFS of §3's thruster line.
+;
+; NOT the tool-fx shader, and that is the whole point of it being a separate
+; resource: everything else a tool draws is ADDITIVE, because a spark and a beam
+; and a flame all add light to what is behind them. Smoke does the opposite - it
+; hides what is behind it - so it is an ordinary alpha-blended surface. Drawing
+; smoke additively makes grey puffs that BRIGHTEN the sky behind them, which
+; reads as steam lit from inside rather than as exhaust.
+;
+; Unshaded, because a puff is optically thin and lighting it makes it read as a
+; solid lump; shadows off, because a shadow-casting particle is a shadow that
+; flickers. Colour and opacity both arrive as vertex colour, so one resource
+; covers every puff from every thruster in the world.
+;
+; cull_mode = 2 (DISABLED), AND THIS WAS A REAL BUG, NOT A PRECAUTION.
+; assets/shaders/tool_fx.gdshader already carries the argument in its own header
+; - "cull_back half of every zap in the game was invisible (measured on a real
+; weld)" - and this resource is the one fx surface in the project that is NOT
+; that shader, so it never got the fix. Both smoke drawers
+; (thruster_fx._draw_smoke and explosion_fx._draw_smoke) build a camera-facing
+; billboard as `pos-a-b, pos+a-b, pos+a+b, pos-a+b` with `b = to_eye x a`, and
+; that winding comes out BACK-facing, so every puff was being thrown away by the
+; rasteriser. Measured (tests/scenarios/freeplay_seams.gd section G): half a
+; second after a detonation the effect was emitting all 22 puffs - 132 vertices,
+; one live surface - and contributing SEVENTY-SEVEN of ~230,000 sampled pixels.
+; A blast left a clean plaza a fifth of a second after the bang and a burning
+; thruster had no exhaust at all. A billboard has no back to cull anyway.
+
+[resource]
+resource_name = "mat_thruster_smoke"
+render_priority = 2
+transparency = 1
+shading_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 1)
+disable_receive_shadows = true

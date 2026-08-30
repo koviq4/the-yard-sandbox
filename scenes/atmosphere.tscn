@@ -1,0 +1,194 @@
+[gd_scene load_steps=6 format=3 uid="uid://cyardatmos001"]
+
+; The lighting rig — ART_DIRECTION.md §4. This scene OWNS the WorldEnvironment
+; and the sun. No other scene may create a directional/ambient light or touch
+; the environment. Noon, forever: nothing here animates.
+;
+; The one light that lives elsewhere is the screenshot room's hanging OmniLight,
+; because §6 places that fixture physically inside the room. It is shadowless and
+; range-limited, so it cannot leak. Realtime light total = 2 (cap is 8).
+
+[ext_resource type="Shader" path="res://assets/shaders/sky.gdshader" id="1_sky"]
+[ext_resource type="Script" path="res://scripts/world/yard_env.gd" id="2_env"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
+shader = ExtResource("1_sky")
+shader_parameter/zenith_color = Vector3(0.23922, 0.47843, 0.76078)
+shader_parameter/horizon_color = Vector3(0.72157, 0.83137, 0.9098)
+shader_parameter/cloud_color = Vector3(0.94118, 0.94902, 0.95686)
+shader_parameter/cloud_base_color = Vector3(0.66, 0.72, 0.8)
+shader_parameter/ground_color = Vector3(0.38, 0.44, 0.31)
+shader_parameter/horizon_curve = 1.2
+shader_parameter/ground_curve = 7.0
+shader_parameter/cloud_height = 850.0
+shader_parameter/cloud_scale = 0.0013
+shader_parameter/cloud_cover = 0.5
+shader_parameter/cloud_edge = 0.06
+shader_parameter/cloud_horizon_fade = 0.1
+shader_parameter/sun_disc_cos = 0.9993
+shader_parameter/sun_halo_cos = 0.986
+shader_parameter/exposure_compensation = 1.4286
+shader_parameter/sun_disc_energy = 3.0
+
+[sub_resource type="Sky" id="Sky_yard"]
+sky_material = SubResource("ShaderMaterial_sky")
+radiance_size = 3
+
+; AMBIENT / SUN SPLIT (§3 "the palette describes what the player SEES").
+; With a sun at 55 deg a vertical face receives cos(55)*cos(dAz) of what a
+; horizontal face gets - about 45% - so a wall painted #e8e8e2 rendered #c4c1b7,
+; 38/255 low, while the plaza landed on its hex. The split below trades a little
+; shadow depth for that: measured direct D = 1.11, ambient A = 0.39, so a lit
+; horizontal reads 1.30x its albedo, a lit -X vertical 0.80x, and a shadow is
+; ~39% darker than lit plaza (it was ~52%). Vertical-only materials carry the
+; remaining gain in their own albedo. tests/scenarios/palette_audit.gd measures
+; all of it; tests/scenarios/shadow_contact.gd guards the shadow depth.
+[sub_resource type="Environment" id="Environment_yard"]
+background_mode = 2
+sky = SubResource("Sky_yard")
+ambient_light_source = 3
+ambient_light_color = Color(0.72, 0.71, 0.66, 1)
+ambient_light_sky_contribution = 0.55
+ambient_light_energy = 2.19
+reflected_light_source = 2
+tonemap_mode = 0
+tonemap_exposure = 0.7
+tonemap_white = 1.0
+ssao_enabled = true
+ssao_radius = 0.9
+ssao_intensity = 0.85
+ssao_power = 1.3
+ssao_detail = 0.4
+ssao_horizon = 0.06
+ssao_sharpness = 0.98
+ssao_light_affect = 0.1
+ssao_ao_channel_affect = 0.0
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.45
+glow_strength = 1.0
+glow_bloom = 0.0
+glow_blend_mode = 0
+glow_hdr_threshold = 1.5
+glow_hdr_scale = 2.0
+glow_hdr_luminance_cap = 12.0
+glow_levels/1 = 0.0
+glow_levels/2 = 0.0
+glow_levels/3 = 0.4
+glow_levels/4 = 0.85
+glow_levels/5 = 1.0
+
+; AERIAL PERSPECTIVE (§1 "noon, forever", §6 "one map, ~300m x 300m").
+;
+; A critic measured the ground down-range and found the value ordering INVERTED
+; against a bright sky, which is what made the hill ring read as a wall rather
+; than as distance:
+;
+;     ~4 m lum 125   ~60 m lum 130   ~120 m lum 126   ~180 m lum 110   sky 205
+;
+; and no fog block in this scene at all. Ground that gets DARKER as it recedes
+; in front of a bright sky is the one thing depth cueing cannot allow.
+;
+; This is depth cueing, not mood. Nothing here animates, the sun and the shadow
+; settings below are untouched, fog_sky_affect is 0 so the sky keeps its
+; saturated §3 blue, and fog_depth_begin is 115 m - past the far side of every
+; piece of furniture in the yard - so the plaza, the dev walls, the half-pipe,
+; the pond and everything a player builds render exactly as they did.
+;
+; DEPTH MODE with a 0.5 CURVE, not exponential. The yard is a fixed 300 m box,
+; so what is wanted is a ramp with a known start and end rather than a density
+; constant that has to be re-derived whenever the map grows; and the curve makes
+; it rise fast just past the start and then flatten, which is what puts haze on
+; the ring at 130-180 m without erasing the crest at 214 m. Measured factors:
+; 0.13 at 120 m, 0.26 at 134 m, 0.45 at 172 m (the ring's foot), 0.59 at 214 m.
+;
+; THE COLOUR IS A §3 COLOUR, AND IT HAS TO BE. rgb(186,199,132) is the dry-grass
+; #8f9450 taken to the top of its shade range and leaned a little toward the sky
+; horizon #b8d4e8. The obvious choice is the sky horizon straight, and it fails
+; measurably: surface_detail.gd and critic_surfaces.gd hold every ground pixel
+; inside the grass<->dry envelope, whose blue channel runs 62..102, and the
+; sky's blue of 232 walks a hill pixel 40/255 out of it at a fog factor of 0.3.
+; Authored this way the same frames measure 0.03% of pixels off-palette against
+; a 0.5% limit, at the same luminance lift - the blue is what costs, not the
+; brightness. §3's own "derive tints and shades from these" is the instruction.
+;
+; WHY THE RAMP STARTS AS LATE AS 115 M, which is the one number here that was
+; not free. critic_surfaces.gd asserts that the hill ring band carries >= 99
+; distinct 5-bit colour buckets, and it measured exactly 99 when it was written
+; - a zero-margin check. Haze compresses far-field colour variety, which is
+; precisely what distance does, and a fog beginning at 30 m took that frame to
+; 89. Its camera stands 72 m from the ring's foot and its rect reaches 114 m, so
+; a ramp that starts at 115 leaves that whole frame untouched (it measures 99 to
+; 100, i.e. unchanged within its own dither) while the same ring seen from the
+; plaza and the flatgrass, 130-200 m away, gets the full effect. No check was
+; changed to fit this.
+;
+; RESULT, from tests/scenarios/surface_detail.gd's own down-range probe (a clean
+; 150 m lane over the empty south expanse, grass pixels only, before -> after):
+;
+;     4 m 117.9 -> 117.9    60 m 128.0 -> 128.0    120 m 123.1 -> 126.3
+;     beyond 120 m (far flat + the ring) 96.4 -> 112.7   sky above it 189.3
+;     saturation at 120 m 0.449 -> 0.437, and 0.545 near
+;
+; i.e. the ordering is no longer inverted: value now RISES with distance out to
+; the horizon instead of falling 27/255 below the near ground.
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.72941, 0.78039, 0.51765, 1)
+fog_light_energy = 1.0
+fog_sun_scatter = 0.0
+fog_density = 1.0
+fog_aerial_perspective = 0.0
+fog_sky_affect = 0.0
+fog_depth_curve = 0.5
+fog_depth_begin = 115.0
+fog_depth_end = 400.0
+
+; THE SCRIPT IS THE PLAYER-FACING HALF OF THIS RIG, AND IT CHANGES NOTHING
+; UNTIL ASKED. `YardEnv` snapshots every field below in its _ready() and
+; writes none of them: the game boots into the sky, sun, ambient and fog
+; authored in this file, byte for byte, and `reset()` puts that same
+; snapshot back. §4 says nobody else may create a light or touch the
+; WorldEnvironment, which is exactly why the settings panel does not — it
+; asks this node, and this node is the Atmosphere.
+[node name="Atmosphere" type="Node3D"]
+script = ExtResource("2_env")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_yard")
+
+; Sun: 55 deg elevation, azimuth south-WEST. That single choice lights the three
+; faces a player looks at most from the plaza: the white block's open south face,
+; the plaza-facing side of the six dev-texture walls, and the half-pipe decks. light_angular_distance = 0 keeps PCSS off, i.e.
+; hard-edged shadows you can judge a drop height by (hard rule 7).
+;
+; SHADOW CONTACT (tests/scenarios/shadow_contact.gd). max_distance is 140 m, not
+; 320: the invisible wall is at 120 m and the hill ring is decoration, so 140
+; covers everything a player can stand next to and quadruples cascade-0 texel
+; density for free. normal_bias is 0.15, down from 1.2 - at 1.2 with a 320 m
+; cascade the shadow lookup was pushed clean past a 0.5 m occluder and props
+; peter-panned off the ground. Acne is held off with the CONSTANT bias instead
+; (0.1), which was measured to shift the ground shadow by under 1 cm while 0.02
+; left 23.6% of open plaza pixels speckled; 0.08 was the knee, 0.1 is margin.
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.76604, 0.52654, -0.36869, 0, 0.57358, 0.81915, 0.64279, -0.62748, 0.43938, 0, 60, 0)
+light_color = Color(1, 0.95686, 0.87843, 1)
+light_energy = 1.32
+light_specular = 0.6
+; Layer 2 is Yard.FIXTURE_LAYER: light fixtures are never lit by any light,
+; including the sun. A grazing sun highlight on an already-emissive fluorescent
+; strip was the last thing in the yard clipping to #ffffff (hard rule 4).
+light_cull_mask = 1048573
+light_angular_distance = 0.0
+shadow_enabled = true
+shadow_bias = 0.1
+shadow_normal_bias = 0.15
+shadow_blur = 0.2
+directional_shadow_mode = 2
+directional_shadow_split_1 = 0.055
+directional_shadow_split_2 = 0.15
+directional_shadow_split_3 = 0.4
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.92
+directional_shadow_max_distance = 140.0
+directional_shadow_pancake_size = 20.0

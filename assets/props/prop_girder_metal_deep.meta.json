@@ -1,0 +1,27 @@
+{
+  "id": "prop_girder_metal_deep",
+  "display_name": "Deep Steel Girder",
+  "family": "girder",
+  "mesh": "res://assets/props/prop_girder_metal_deep.glb",
+  "material": "metal",
+  "mass": 265.092,
+  "volume": 0.110455,
+  "density": 2400.0,
+  "tris": 820,
+  "size": [
+    4.0,
+    0.4,
+    0.26
+  ],
+  "half_height": 0.2,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      4.0,
+      0.4,
+      0.26
+    ]
+  },
+  "notes": "I-section 400 x 260 mm, 27 mm root fillets, 4 stiffener bays, 15 mm bulb flat standing 86 mm out of each web face; box collider on the section envelope"
+}

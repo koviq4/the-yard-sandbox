@@ -1,0 +1,74 @@
+{
+  "id": "ent_lamp",
+  "display_name": "Work Lamp",
+  "mesh": "res://assets/entities/ent_lamp.glb",
+  "material": "metal",
+  "mass": 18.983,
+  "tris": 904,
+  "size": [
+    0.436,
+    1.19,
+    0.436
+  ],
+  "half_height": 0.595,
+  "origin": "center",
+  "collision": {
+    "shape": "compound",
+    "parts": [
+      {
+        "shape": "cylinder",
+        "radius": 0.16,
+        "height": 0.06,
+        "offset": [
+          0.0,
+          -0.565,
+          -0.0
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "radius": 0.034,
+        "height": 0.95,
+        "offset": [
+          0.0,
+          -0.06,
+          -0.0
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "radius": 0.22,
+        "height": 0.2,
+        "offset": [
+          0.0,
+          0.495,
+          -0.0
+        ]
+      }
+    ]
+  },
+  "shared_materials": {},
+  "mass_breakdown": [
+    "stand 18.14 kg (0.00756 m3 solid)",
+    "bulb 0.84 kg (0.00263 m3 solid)"
+  ],
+  "notes": "switch with E; lights from a pooled OmniLight3D (ART_DIRECTION \u00a74 caps realtime lights at 8)",
+  "surfaces": [
+    "stand",
+    "bulb"
+  ],
+  "lit_surface": "bulb",
+  "interact": "toggle",
+  "light_at": [
+    0.0,
+    0.475,
+    0.0
+  ],
+  "light_range": 7.5,
+  "light_energy": 1.6,
+  "tell_at": [
+    0.205,
+    0.42,
+    0.0
+  ]
+}

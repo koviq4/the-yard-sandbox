@@ -1,0 +1,27 @@
+{
+  "id": "prop_crate_wood_small",
+  "display_name": "Small Wooden Crate",
+  "family": "crate",
+  "mesh": "res://assets/props/prop_crate_wood_small.glb",
+  "material": "wood",
+  "mass": 13.261,
+  "volume": 0.027627,
+  "density": 480.0,
+  "tris": 216,
+  "size": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "half_height": 0.25,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "notes": "hollow batten-and-panel crate, 40 mm battens / 18 mm boards recessed 22 mm"
+}

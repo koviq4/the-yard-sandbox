@@ -1,0 +1,27 @@
+{
+  "id": "prop_sheet_metal",
+  "display_name": "Steel Sheet",
+  "family": "plank",
+  "mesh": "res://assets/props/prop_sheet_metal.glb",
+  "material": "metal",
+  "mass": 51.84,
+  "volume": 0.0216,
+  "density": 2400.0,
+  "tris": 36,
+  "size": [
+    2.0,
+    0.05,
+    1.0
+  ],
+  "half_height": 0.025,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      2.0,
+      0.05,
+      1.0
+    ]
+  },
+  "notes": "10 mm plate, 40 mm folded edges"
+}

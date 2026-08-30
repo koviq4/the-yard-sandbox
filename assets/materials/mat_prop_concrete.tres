@@ -1,0 +1,45 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+; Shared prop material — CONCRETE. MUST RENDER AS §3's #9a988e.
+;
+; §5: "aggregate speckle and a chamfer". The chamfer is geometry
+; (props_lib.chamfer(), applied to the concrete families); the speckle is here,
+; and it is built as a POPULATION OF DISCRETE STONES rather than as noise —
+; ~1500 individual chips in three size classes, each with its own shade and its
+; own hue, plus sand fines, cast-in air voids and broad pour blotch. That is
+; deliberate: a noise threshold gives blobs that all share one shade and read as
+; damp patches, and it is the discrete chips that put DISTINCT COLOURS in a
+; frame rather than one luminance ramp.
+;
+; A 2 m TILE, WHICH IS THE ONE PLACE THIS DIFFERS FROM THE OTHER THREE KINDS.
+; props_lib.unwrap_box() gives every prop 1 UV unit per metre, so uv1_scale 0.5
+; is a 2 m tile: 512 px/m instead of 1024. That is deliberate and it is what got
+; concrete out of the pebbledash it fell into when the aggregate was made bigger
+; and harder to beat the mip chain (the whole dead end is written out in
+; tools/blender/prop_textures.py's concrete section). Doubling the tile doubles
+; every feature in world units for free, which is what actually survives
+; filtering at arm's length, and it lets the variation budget sit on broad
+; pour-to-pour shade — the thing concrete really varies by, and exactly what the
+; plaza's own macro layer does over its 60 m.
+;
+; PRECAST, NOT SITE-CAST, which is what separates this from
+; mat_concrete_struct.tres: these props came out of a steel mould, so there are
+; no board-form lines here. The poured world keeps those.
+;
+; albedo_color is the shipped concrete albedo divided by the texture's 0.80
+; linear mean and re-encoded — see mat_prop_wood.tres, and Props.TEXTURE_GAIN.
+
+[ext_resource type="Texture2D" path="res://assets/textures/prop_concrete_albedo.png" id="1_alb"]
+[ext_resource type="Texture2D" path="res://assets/textures/prop_concrete_normal.png" id="2_nrm"]
+
+[resource]
+resource_name = "mat_prop_concrete"
+albedo_color = Color(0.66812, 0.65952, 0.61648, 1)
+albedo_texture = ExtResource("1_alb")
+roughness = 0.85
+metallic = 0.0
+normal_enabled = true
+normal_texture = ExtResource("2_nrm")
+normal_scale = 2.0
+texture_filter = 5
+uv1_scale = Vector3(0.5, 0.5, 0.5)

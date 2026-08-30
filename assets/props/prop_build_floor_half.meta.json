@@ -1,0 +1,27 @@
+{
+  "id": "prop_build_floor_half",
+  "display_name": "Half Floor Deck",
+  "family": "build",
+  "mesh": "res://assets/props/prop_build_floor_half.glb",
+  "material": "wood",
+  "mass": 76.8,
+  "volume": 0.16,
+  "density": 480.0,
+  "tris": 48,
+  "size": [
+    2.0,
+    0.25,
+    1.0
+  ],
+  "half_height": 0.125,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      2.0,
+      0.25,
+      1.0
+    ]
+  },
+  "notes": "2.00 x 1.00 m deck: 3 joists at 500 mm centres under 50 mm boards"
+}

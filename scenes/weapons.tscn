@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://cyardweapons1"]
+
+; THE WEAPONS. Hangs off the player's Head/Camera3D/ToolMount beside the Grip
+; Beam and the Multi-Tool; ToolMount is the ToolManager and gathers every
+; SandboxTool under itself, in tree order.
+;
+; This scene is DELIBERATELY EMPTY OF CONTENT. Unlike scenes/multi_tool.tscn it
+; instances no .glb: each weapon is a `WeaponTool`, and `WeaponTool._ready()`
+; loads its own viewmodel from `viewmodel_path()` and poses it from the
+; constants that sit next to the Blender script's printed muzzle offset. Four
+; weapons would otherwise mean four scenes whose only content is a path, and
+; four more places for a pose to drift out of step with the model.
+;
+; This node is not a device the way MultiTool is - the weapons do not share a
+; chassis, a screen or a coil. It is a plain Node3D whose only job is to be one
+; place in the player scene where the weapons hang, so adding a fifth is adding
+; a child here and nothing else.
+;
+; The order of these children IS the order the mouse wheel and [ ] cycle through
+; them; the Weapons tab in the Q menu selects one directly (see
+; WeaponTool.CATALOG in scripts/tools/weapon_tool.gd).
+
+[ext_resource type="Script" path="res://scripts/tools/punt_tool.gd" id="1_punt"]
+[ext_resource type="Script" path="res://scripts/tools/slug_pistol.gd" id="2_pistol"]
+[ext_resource type="Script" path="res://scripts/tools/slug_rifle.gd" id="3_rifle"]
+[ext_resource type="Script" path="res://scripts/tools/sledge_tool.gd" id="4_sledge"]
+
+[node name="Weapons" type="Node3D"]
+
+[node name="PuntTool" type="Node3D" parent="."]
+script = ExtResource("1_punt")
+
+[node name="SlugPistol" type="Node3D" parent="."]
+script = ExtResource("2_pistol")
+
+[node name="SlugRifle" type="Node3D" parent="."]
+script = ExtResource("3_rifle")
+
+[node name="YardSledge" type="Node3D" parent="."]
+script = ExtResource("4_sledge")

@@ -1,0 +1,27 @@
+{
+  "id": "prop_plank_wood_short",
+  "display_name": "Short Plank",
+  "family": "plank",
+  "mesh": "res://assets/props/prop_plank_wood_short.glb",
+  "material": "wood",
+  "mass": 3.0,
+  "volume": 0.00625,
+  "density": 480.0,
+  "tris": 12,
+  "size": [
+    1.0,
+    0.025,
+    0.25
+  ],
+  "half_height": 0.0125,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      1.0,
+      0.025,
+      0.25
+    ]
+  },
+  "notes": "the lightest prop in the library - the one you throw"
+}

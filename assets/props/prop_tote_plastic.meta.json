@@ -1,0 +1,29 @@
+{
+  "id": "prop_tote_plastic",
+  "display_name": "Plastic Tote",
+  "family": "crate",
+  "mesh": "res://assets/props/prop_tote_plastic.glb",
+  "material": "plastic",
+  "mass": 14.204,
+  "volume": 0.044387,
+  "density": 320.0,
+  "tris": 120,
+  "size": [
+    0.84,
+    0.472,
+    0.64
+  ],
+  "half_height": 0.236,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      0.84,
+      0.472,
+      0.64
+    ]
+  },
+  "notes": "open-topped stacking bin, 20 mm wall, rim lip + feet",
+  "tint": "#3d6ec9",
+  "tint_name": "blue"
+}

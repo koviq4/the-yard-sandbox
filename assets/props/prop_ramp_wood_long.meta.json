@@ -1,0 +1,22 @@
+{
+  "id": "prop_ramp_wood_long",
+  "display_name": "Long Wooden Ramp",
+  "family": "ramp",
+  "mesh": "res://assets/props/prop_ramp_wood_long.glb",
+  "material": "wood",
+  "mass": 215.239,
+  "volume": 0.448415,
+  "density": 480.0,
+  "tris": 16,
+  "size": [
+    3.2,
+    0.6,
+    1.2
+  ],
+  "half_height": 0.3,
+  "origin": "center",
+  "collision": {
+    "shape": "convex"
+  },
+  "notes": "10.6 deg launch ramp - hollow 50 mm shell, so it is draggable instead of a 1.1 tonne block"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "prop_crate_wood_large",
+  "display_name": "Large Wooden Crate",
+  "family": "crate",
+  "mesh": "res://assets/props/prop_crate_wood_large.glb",
+  "material": "wood",
+  "mass": 216.846,
+  "volume": 0.451763,
+  "density": 480.0,
+  "tris": 216,
+  "size": [
+    1.5,
+    1.5,
+    1.5
+  ],
+  "half_height": 0.75,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      1.5,
+      1.5,
+      1.5
+    ]
+  },
+  "notes": "hollow batten-and-panel crate, 80 mm battens / 32 mm boards recessed 48 mm"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "prop_road_slab_concrete_small",
+  "display_name": "Small Road Slab",
+  "family": "road",
+  "mesh": "res://assets/props/prop_road_slab_concrete_small.glb",
+  "material": "concrete",
+  "mass": 328.32,
+  "volume": 0.1728,
+  "density": 1900.0,
+  "tris": 12,
+  "size": [
+    1.2,
+    0.12,
+    1.2
+  ],
+  "half_height": 0.06,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      1.2,
+      0.12,
+      1.2
+    ]
+  },
+  "notes": "precast road slab, 120 mm"
+}

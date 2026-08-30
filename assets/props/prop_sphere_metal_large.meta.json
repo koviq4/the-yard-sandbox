@@ -1,0 +1,23 @@
+{
+  "id": "prop_sphere_metal_large",
+  "display_name": "Large Steel Ball",
+  "family": "sphere",
+  "mesh": "res://assets/props/prop_sphere_metal_large.glb",
+  "material": "metal",
+  "mass": 636.812,
+  "volume": 0.265338,
+  "density": 2400.0,
+  "tris": 1520,
+  "size": [
+    0.8,
+    0.8,
+    0.8
+  ],
+  "half_height": 0.4,
+  "origin": "center",
+  "collision": {
+    "shape": "sphere",
+    "radius": 0.4
+  },
+  "notes": "solid ball, 800 mm diameter; the faceted mesh volume is a hair under a true sphere"
+}

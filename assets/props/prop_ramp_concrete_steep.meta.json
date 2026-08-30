@@ -1,0 +1,22 @@
+{
+  "id": "prop_ramp_concrete_steep",
+  "display_name": "Steep Concrete Wedge",
+  "family": "ramp",
+  "mesh": "res://assets/props/prop_ramp_concrete_steep.glb",
+  "material": "concrete",
+  "mass": 760.0,
+  "volume": 0.4,
+  "density": 1900.0,
+  "tris": 8,
+  "size": [
+    1.0,
+    0.8,
+    1.0
+  ],
+  "half_height": 0.4,
+  "origin": "center",
+  "collision": {
+    "shape": "convex"
+  },
+  "notes": "38.7 deg slope, rises toward local +X"
+}

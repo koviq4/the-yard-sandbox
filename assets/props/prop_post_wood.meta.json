@@ -1,0 +1,27 @@
+{
+  "id": "prop_post_wood",
+  "display_name": "Timber Post",
+  "family": "plank",
+  "mesh": "res://assets/props/prop_post_wood.glb",
+  "material": "wood",
+  "mass": 27.0,
+  "volume": 0.05625,
+  "density": 480.0,
+  "tris": 12,
+  "size": [
+    2.5,
+    0.15,
+    0.15
+  ],
+  "half_height": 0.075,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      2.5,
+      0.15,
+      0.15
+    ]
+  },
+  "notes": "solid sawn board"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "prop_girder_metal_short",
+  "display_name": "Short Steel Girder",
+  "family": "girder",
+  "mesh": "res://assets/props/prop_girder_metal_short.glb",
+  "material": "metal",
+  "mass": 62.847,
+  "volume": 0.026186,
+  "density": 2400.0,
+  "tris": 580,
+  "size": [
+    2.0,
+    0.2,
+    0.2
+  ],
+  "half_height": 0.1,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      2.0,
+      0.2,
+      0.2
+    ]
+  },
+  "notes": "I-section 200 x 200 mm, 18 mm root fillets, 2 stiffener bays, 12 mm bulb flat standing 66 mm out of each web face; box collider on the section envelope"
+}

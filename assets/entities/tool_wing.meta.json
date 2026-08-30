@@ -1,0 +1,51 @@
+{
+  "id": "tool_wing",
+  "display_name": "Wing",
+  "mesh": "res://assets/entities/tool_wing.glb",
+  "material": "plastic",
+  "mass": 14.396,
+  "tris": 196,
+  "size": [
+    3.244,
+    0.131,
+    1.05
+  ],
+  "half_height": 0.0655,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      3.244,
+      0.131,
+      1.05
+    ],
+    "offset": [
+      0.0,
+      -0.0025,
+      -0.0
+    ]
+  },
+  "shared_materials": {
+    "metal": "res://assets/materials/mat_prop_metal.tres"
+  },
+  "mass_breakdown": [
+    "plastic_y 9.06 kg (7.0745 m2 x 4.0 mm shell)",
+    "metal 4.64 kg (0.00193 m3 solid)",
+    "plastic_b 0.70 kg (0.00219 m3 solid)"
+  ],
+  "notes": "symmetric aerofoil panel; span is +X, chord is -Z, lift normal is +Y",
+  "span": 3.2,
+  "chord": 1.05,
+  "area": 3.36,
+  "thickness": 0.126,
+  "tip_local": [
+    1.6,
+    0.0,
+    0.0
+  ],
+  "root_local": [
+    -1.6,
+    0.0,
+    0.0
+  ]
+}

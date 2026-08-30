@@ -1,0 +1,23 @@
+{
+  "id": "prop_sphere_metal_small",
+  "display_name": "Small Steel Ball",
+  "family": "sphere",
+  "mesh": "res://assets/props/prop_sphere_metal_small.glb",
+  "material": "metal",
+  "mass": 17.095,
+  "volume": 0.007123,
+  "density": 2400.0,
+  "tris": 960,
+  "size": [
+    0.24,
+    0.24,
+    0.24
+  ],
+  "half_height": 0.12,
+  "origin": "center",
+  "collision": {
+    "shape": "sphere",
+    "radius": 0.12
+  },
+  "notes": "solid ball, 240 mm diameter; the faceted mesh volume is a hair under a true sphere"
+}

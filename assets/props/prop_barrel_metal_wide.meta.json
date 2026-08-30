@@ -1,0 +1,24 @@
+{
+  "id": "prop_barrel_metal_wide",
+  "display_name": "Wide Steel Drum",
+  "family": "barrel",
+  "mesh": "res://assets/props/prop_barrel_metal_wide.glb",
+  "material": "metal",
+  "mass": 111.567,
+  "volume": 0.046486,
+  "density": 2400.0,
+  "tris": 1528,
+  "size": [
+    0.7648,
+    0.95,
+    0.7648
+  ],
+  "half_height": 0.475,
+  "origin": "center",
+  "collision": {
+    "shape": "cylinder",
+    "radius": 0.35,
+    "height": 0.95
+  },
+  "notes": "12 mm shell, rolled rim both ends, 3 rolling hoops"
+}

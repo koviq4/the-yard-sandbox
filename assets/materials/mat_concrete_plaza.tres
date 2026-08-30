@@ -1,0 +1,49 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+; Plaza slab + curbs. MUST RENDER AS #b0aea6 (warm grey) on a sunlit horizontal,
+; and MUST HAVE SOMETHING BETWEEN THE JOINTS. A critic measured the entire
+; 60 x 60 m build slab at 176->188 - about a tenth of a stop, corner to corner -
+; and named §6's 4 m expansion joints with "literally nothing between them" as
+; half of why the frames read as a diagram.
+;
+; §5 asks for "expansion joint lines, subtle stains at drains, crisp curbs". The
+; joints and curbs are real geometry (Yard._build_plaza); the rest is here, as
+; two world-space triplanar layers from tools/blender/terrain_textures.py:
+;
+;   UV1  plaza_macro.png over EXACTLY 60 m. The slab is 60 x 60 m centred on the
+;        origin (§6), so this layer is not a repeating pattern at all - it is a
+;        bespoke map of the plaza, and the drain stains and traffic polish in it
+;        land at chosen world coordinates. Its mean is the calibrated albedo to
+;        the byte.
+;   UV2  plaza_micro.png over 4 m, blended MUL: aggregate, float marks, wear,
+;        hairline cracks, and a sawn control joint on the 2 m midlines that
+;        halves the panel between §6's 4 m expansion joints. Noon is baked in;
+;        see the header of terrain_textures.py for why there is no normal map.
+;
+; PALETTE CALIBRATION. §3's hexes are what the player SEES, so these texture
+; means are the hex divided by the gain this orientation gets, measured by
+; tests/scenarios/palette_audit.gd: rgb(176,176,168) came back from an albedo of
+; rgb(153,154,149), i.e. 1.147 / 1.144 / 1.125. albedo_color is not a tint - it
+; is the reciprocal of the micro layer's mean multiplier (0.784/0.791/0.806
+; linear), sRGB-encoded because Godot linearises albedo_color.
+
+[ext_resource type="Texture2D" path="res://assets/textures/plaza_macro.png" id="1_macro"]
+[ext_resource type="Texture2D" path="res://assets/textures/plaza_micro.png" id="2_micro"]
+
+[resource]
+resource_name = "mat_concrete_plaza"
+albedo_color = Color(1.11254, 1.10814, 1.09904, 1)
+albedo_texture = ExtResource("1_macro")
+roughness = 0.88
+metallic = 0.0
+texture_filter = 5
+uv1_scale = Vector3(0.0166667, 0.0166667, 0.0166667)
+uv1_triplanar = true
+uv1_world_triplanar = true
+detail_enabled = true
+detail_blend_mode = 3
+detail_uv_layer = 1
+detail_albedo = ExtResource("2_micro")
+uv2_scale = Vector3(0.25, 0.25, 0.25)
+uv2_triplanar = true
+uv2_world_triplanar = true

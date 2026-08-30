@@ -1,0 +1,22 @@
+{
+  "id": "prop_wedge_wood_small",
+  "display_name": "Wooden Chock",
+  "family": "ramp",
+  "mesh": "res://assets/props/prop_wedge_wood_small.glb",
+  "material": "wood",
+  "mass": 18.0,
+  "volume": 0.0375,
+  "density": 480.0,
+  "tris": 8,
+  "size": [
+    0.6,
+    0.25,
+    0.5
+  ],
+  "half_height": 0.125,
+  "origin": "center",
+  "collision": {
+    "shape": "convex"
+  },
+  "notes": "22.6 deg chock - the one you jam under a wheel"
+}

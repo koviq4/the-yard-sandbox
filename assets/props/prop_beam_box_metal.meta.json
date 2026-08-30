@@ -1,0 +1,27 @@
+{
+  "id": "prop_beam_box_metal",
+  "display_name": "Box Section",
+  "family": "girder",
+  "mesh": "res://assets/props/prop_beam_box_metal.glb",
+  "material": "metal",
+  "mass": 32.89,
+  "volume": 0.013704,
+  "density": 2400.0,
+  "tris": 152,
+  "size": [
+    3.02,
+    0.18,
+    0.18
+  ],
+  "half_height": 0.09,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      3.02,
+      0.15,
+      0.15
+    ]
+  },
+  "notes": "150 mm cold-formed square hollow section, 8 mm wall, 16 mm radiused corners, welded end plates"
+}

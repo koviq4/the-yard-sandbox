@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://cspawnmenu01"]
+
+[ext_resource type="Script" path="res://scripts/ui/spawn_menu.gd" id="1_menu"]
+
+; DELIBERATELY ALMOST EMPTY, for the same reason scenes/grip_beam.tscn is: every
+; rectangle, colour and type size in this menu is a TUNED NUMBER that belongs
+; next to the paragraph explaining it, not inside a serialised node tree where
+; nobody can see why it is 116 px. The CanvasLayer, the five drawn regions, the
+; ghost preview and the thumbnail viewport pool are all built in
+; scripts/ui/spawn_menu.gd::_ready().
+;
+; It is a Node3D and not a CanvasLayer because it owns BOTH halves of the ghost
+; preview - a real MeshInstance3D standing in the world where the prop will
+; land, and the projection of it drawn over the panel.
+
+[node name="SpawnMenu" type="Node3D"]
+script = ExtResource("1_menu")

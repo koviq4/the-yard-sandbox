@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3 uid="uid://cyardplayer1"]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/grip_beam.tscn" id="2_gripbeam"]
+[ext_resource type="Script" path="res://scripts/tools/tool_manager.gd" id="4_toolmgr"]
+[ext_resource type="PackedScene" path="res://scenes/multi_tool.tscn" id="5_multitool"]
+[ext_resource type="PackedScene" path="res://scenes/weapons.tscn" id="6_weapons"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.35
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_player")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+current = true
+fov = 75.0
+near = 0.05
+far = 1500.0
+
+;; THE TOOL BELT. ToolMount is not just an attachment point any more - it carries
+;; ToolManager, which owns the tool list, the switch bindings, the one ghost
+;; preview, the zap and the bottom-right HUD. It is the MOUNT rather than a new
+;; node above the tools because every existing scenario reaches the Grip Beam at
+;; Head/Camera3D/ToolMount/GripBeam and there was nothing to gain by moving it.
+;;
+;; Child order IS tool order: the Grip Beam is tool 0, then the Multi-Tool's six
+;; modes. See scenes/multi_tool.tscn for how to add the remaining eight.
+[node name="ToolMount" type="Node3D" parent="Head/Camera3D"]
+script = ExtResource("4_toolmgr")
+
+[node name="GripBeam" parent="Head/Camera3D/ToolMount" instance=ExtResource("2_gripbeam")]
+
+[node name="MultiTool" parent="Head/Camera3D/ToolMount" instance=ExtResource("5_multitool")]
+
+; THE WEAPONS TAB'S DEVICES. Last on the belt on purpose: the fourteen build
+; tools are what this game is, and a player cycling with [ ] reaches every one
+; of them before they reach anything that hurts. The Q menu's Weapons tab is
+; the direct route.
+[node name="Weapons" parent="Head/Camera3D/ToolMount" instance=ExtResource("6_weapons")]
+
+; THE THIRD-PERSON BODY IS NOT IN THIS SCENE. It is `PlayerAvatar`, built in
+; scripts/player/player.gd's _ready() off the shared rigged humanoid
+; (assets/ragdoll/ragdoll_humanoid.glb + its sidecar) - the same character the
+; ragdolls and the civilians are. It cannot be instanced here because it has to
+; be un-registered from the sandbox as it is built (or X would delete the
+; player's body), and because the tool mount hangs on a BONE.

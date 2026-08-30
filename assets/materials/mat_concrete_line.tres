@@ -1,0 +1,30 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; The plaza's LINE MARKINGS: the four curbs and the fourteen expansion joints
+; (Yard._build_plaza, drawn with _marking() as flush planes, never as boxes).
+; MUST RENDER AS #9a988e, the same shade mat_concrete_struct renders.
+;
+; DELIBERATELY FLAT, AND THIS IS NOT THE OLD FLAT MATERIAL LEFT BEHIND. §5 asks
+; for "expansion joint lines... crisp curbs", and crisp is the operative word: a
+; joint is 9 cm wide and a curb 50 cm, so a 2 m world-space triplanar tile of
+; aggregate, board-form marks and hairline cracks does not put TEXTURE on them,
+; it puts a random slice of somebody else's texture on them. Measured, on a real
+; frame, when mat_concrete_struct was first textured and these still shared it:
+; the joints came out DASHED - the tile's board lines and cracks crossing them
+; at 20 cm intervals - which reads as damage rather than as a joint, and
+; shadow_contact.gd's acne floor caught the dark ticks as well (79 pixels of
+; open plaza below 0.74x the slab's median, where a clean build has none).
+;
+; So the structures wear the texture and the lines wear the colour. They are the
+; same colour: this albedo is mat_concrete_struct's own macro mean, i.e. #9a988e
+; divided by the measured 1.13x a lit horizontal receives here, so a joint and
+; the half-pipe deck still read as the same concrete.
+;
+; If a later wave wants texture on these, it needs a texture authored FOR a 9 cm
+; line - a sealant bead running along it - not a tile borrowed from a 12 m deck.
+
+[resource]
+resource_name = "mat_concrete_line"
+albedo_color = Color(0.5301, 0.5299, 0.5005, 1)
+roughness = 0.9
+metallic = 0.0

@@ -1,0 +1,27 @@
+{
+  "id": "prop_locker_metal",
+  "display_name": "Steel Locker",
+  "family": "furniture",
+  "mesh": "res://assets/props/prop_locker_metal.glb",
+  "material": "metal",
+  "mass": 63.759,
+  "volume": 0.026566,
+  "density": 2400.0,
+  "tris": 108,
+  "size": [
+    0.42,
+    1.8,
+    0.515
+  ],
+  "half_height": 0.9,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      0.42,
+      1.8,
+      0.515
+    ]
+  },
+  "notes": "6 mm sheet carcass, louvred door, tall and tippy on purpose"
+}

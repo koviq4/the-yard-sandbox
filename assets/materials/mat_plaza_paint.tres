@@ -1,0 +1,44 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; THE PLAZA'S PAINTED MARKINGS — §6's origin cross and 1 m grid, §7's "painted
+; lines and unit labels on the plaza". Yard._build_plaza_markings() draws them
+; as flush planes, merged into one mesh, exactly the way _marking() draws the
+; curbs and joints (a box would show its own shaded 1 cm side wall from eye
+; height, which reads as a dirty line across the plaza; a plane has no sides).
+;
+; MUST RENDER AS #c9c5b8 — §3's "dev texture base A", the warm grey panel.
+;
+; THE COLOUR IS NOT A TASTE DECISION, IT IS THE ONLY ONE THAT FITS. Three
+; existing checks all read the open plaza and each one constrains what may be
+; painted on it:
+;
+;   shadow_contact ACNE_DEEP  no ground pixel may fall below 0.74x the lit
+;                             plaza's median, at most 0.01% of them. §3's dev
+;                             grid line #7a766a renders at 0.67x and §3's
+;                             registration mark #4a4c52 at 0.43x, so BOTH would
+;                             be read as shadow acne by the hundred.
+;   shadow_contact ACNE_TOL   its 35-point grid sits on integer metres, i.e. on
+;                             every grid line this material draws, and no area
+;                             sample may fall below 0.88x the grid median.
+;   surface_detail ENVELOPE   every plaza pixel must sit within 26/255 of some
+;                             shade of #b0aea6 <-> #9a988e, and only 0.5% may
+;                             not. A SATURATED marking — the iconic orange
+;                             #d98e3a was the obvious choice — is 2.7% of a
+;                             straight-down plaza frame all by itself.
+;
+; #c9c5b8 satisfies all three by construction: it is a neutral warm grey, so it
+; is a SHADE of the plaza's own hue and inside the envelope (distance ~4/255
+; after brightness matching), and it is 1.12x BRIGHTER than the lit plaza, so no
+; acne detector can ever see it. Paint on concrete is lighter than the concrete;
+; that is also simply what road marking is.
+;
+; PALETTE CALIBRATION, the same one mat_concrete_line.tres carries: this albedo
+; is #c9c5b8 divided per channel by the measured gain a lit horizontal receives
+; here (1.1391, 1.1251, 1.1128 — see tools/blender/terrain_textures.py's
+; STRUCT_GAIN), so the rendered pixel is the palette hex.
+
+[resource]
+resource_name = "mat_plaza_paint"
+albedo_color = Color(0.69198, 0.68665, 0.64843, 1)
+roughness = 0.9
+metallic = 0.0

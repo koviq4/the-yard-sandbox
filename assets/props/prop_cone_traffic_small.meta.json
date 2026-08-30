@@ -1,0 +1,24 @@
+{
+  "id": "prop_cone_traffic_small",
+  "display_name": "Small Traffic Cone",
+  "family": "road",
+  "mesh": "res://assets/props/prop_cone_traffic_small.glb",
+  "material": "plastic",
+  "mass": 2.804,
+  "volume": 0.008762,
+  "density": 320.0,
+  "tris": 192,
+  "size": [
+    0.26,
+    0.455,
+    0.26
+  ],
+  "half_height": 0.2275,
+  "origin": "center",
+  "collision": {
+    "shape": "convex"
+  },
+  "notes": "moulded cone on a weighted square base",
+  "tint": "#d9b83a",
+  "tint_name": "yellow"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ent_radio",
+  "display_name": "Radio",
+  "mesh": "res://assets/entities/ent_radio.glb",
+  "material": "plastic",
+  "mass": 4.535,
+  "tris": 248,
+  "size": [
+    0.36,
+    0.52,
+    0.17
+  ],
+  "half_height": 0.26,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      0.36,
+      0.22,
+      0.18
+    ],
+    "offset": [
+      0.0,
+      -0.15,
+      0.01
+    ]
+  },
+  "shared_materials": {},
+  "mass_breakdown": [
+    "case 3.80 kg (0.01188 m3 solid)",
+    "grille 0.16 kg (0.00051 m3 solid)",
+    "trim 0.56 kg (0.00023 m3 solid)",
+    "lamp 0.01 kg (0.00004 m3 solid)"
+  ],
+  "notes": "switch with E; the dial surface is the on/off tell (hard rule 6)",
+  "surfaces": [
+    "case",
+    "grille",
+    "trim",
+    "lamp"
+  ],
+  "lit_surface": "lamp",
+  "interact": "toggle",
+  "tell_at": [
+    0.1,
+    -0.098,
+    -0.088
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "prop_girder_metal_long",
+  "display_name": "Long Steel Girder",
+  "family": "girder",
+  "mesh": "res://assets/props/prop_girder_metal_long.glb",
+  "material": "metal",
+  "mass": 327.321,
+  "volume": 0.136384,
+  "density": 2400.0,
+  "tris": 1272,
+  "size": [
+    8.0,
+    0.24,
+    0.22
+  ],
+  "half_height": 0.12,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      8.0,
+      0.24,
+      0.22
+    ]
+  },
+  "notes": "I-section 240 x 220 mm, 22 mm root fillets, 7 stiffener bays, 13 mm bulb flat standing 73 mm out of each web face; box collider on the section envelope"
+}

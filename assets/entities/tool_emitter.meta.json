@@ -1,0 +1,42 @@
+{
+  "id": "tool_emitter",
+  "display_name": "Emitter",
+  "mesh": "res://assets/entities/tool_emitter.glb",
+  "material": "metal",
+  "mass": 3.676,
+  "tris": 608,
+  "size": [
+    0.248,
+    0.11,
+    0.11
+  ],
+  "half_height": 0.055,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      0.248,
+      0.11,
+      0.11
+    ]
+  },
+  "shared_materials": {
+    "metal": "res://assets/materials/mat_prop_metal.tres"
+  },
+  "mass_breakdown": [
+    "metal 3.66 kg (0.00153 m3 solid)",
+    "hazard 0.01 kg (0.00005 m3 solid)"
+  ],
+  "notes": "bolted foot at -X, plume leaves the nozzle along +X; particles are pooled and die with the emitter (ART_DIRECTION \u00a79)",
+  "nozzle_local": [
+    0.124,
+    0.0,
+    0.0
+  ],
+  "nozzle_radius": 0.019,
+  "length": 0.248,
+  "surfaces": [
+    "metal",
+    "hazard"
+  ]
+}

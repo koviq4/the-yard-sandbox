@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://bhelpscreen01"]
+
+[ext_resource type="Script" path="res://scripts/ui/help_screen.gd" id="1_help"]
+
+; DELIBERATELY ALMOST EMPTY, for the same reason scenes/spawn_menu.tscn and
+; scenes/context_menu.tscn are: every rect, colour and type size on this screen
+; is a TUNED NUMBER that belongs next to the paragraph explaining it, and every
+; word on it is content that belongs in a reviewable const, not serialised into
+; a node tree. The CanvasLayer, the chrome and the clipped scrolling body are
+; built in scripts/ui/help_screen.gd::_ready().
+;
+; It is a Node3D like the other two panels so main.gd can hang it in the world
+; next to the spawn menu, and because it needs the whole scene tree - the live
+; ToolManager, the player's camera - rather than a corner of a CanvasLayer.
+
+[node name="HelpScreen" type="Node3D"]
+script = ExtResource("1_help")

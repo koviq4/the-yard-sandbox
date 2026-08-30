@@ -1,0 +1,22 @@
+{
+  "id": "prop_kerb_concrete",
+  "display_name": "Kerb Stone",
+  "family": "road",
+  "mesh": "res://assets/props/prop_kerb_concrete.glb",
+  "material": "concrete",
+  "mass": 84.075,
+  "volume": 0.04425,
+  "density": 1900.0,
+  "tris": 16,
+  "size": [
+    1.0,
+    0.3,
+    0.15
+  ],
+  "half_height": 0.15,
+  "origin": "center",
+  "collision": {
+    "shape": "convex"
+  },
+  "notes": "150 x 300 mm kerb section, chamfered nose"
+}

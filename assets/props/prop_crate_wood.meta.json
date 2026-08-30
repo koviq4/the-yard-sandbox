@@ -1,0 +1,27 @@
+{
+  "id": "prop_crate_wood",
+  "display_name": "Wooden Crate",
+  "family": "crate",
+  "mesh": "res://assets/props/prop_crate_wood.glb",
+  "material": "wood",
+  "mass": 74.834,
+  "volume": 0.155904,
+  "density": 480.0,
+  "tris": 216,
+  "size": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "half_height": 0.5,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "notes": "hollow plank construction - 0.06 m battens, 0.025 m panels"
+}

@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+; Hard rule 6, "every physics state is visible". ONE shared resource, hung on a
+; prop's MeshInstance3D as `material_overlay` (an instance-level override, §9)
+; while that prop is grabbed or frozen. The per-prop amounts are instance
+; uniforms, so this single material animates every frozen prop independently.
+; See assets/shaders/prop_state.gdshader.
+
+[ext_resource type="Shader" path="res://assets/shaders/prop_state.gdshader" id="1_state"]
+
+[resource]
+resource_name = "mat_prop_state"
+render_priority = 1
+shader = ExtResource("1_state")
+shader_parameter/grab_color = Vector3(0.04667, 0.47932, 0.88792)
+shader_parameter/freeze_color = Vector3(0.19462, 0.7454, 0.88792)

@@ -1,0 +1,26 @@
+{
+  "id": "prop_barrel_plastic_squat",
+  "display_name": "Squat Plastic Barrel",
+  "family": "barrel",
+  "mesh": "res://assets/props/prop_barrel_plastic_squat.glb",
+  "material": "plastic",
+  "mass": 20.175,
+  "volume": 0.063048,
+  "density": 320.0,
+  "tris": 1784,
+  "size": [
+    0.7776,
+    0.83,
+    0.7776
+  ],
+  "half_height": 0.415,
+  "origin": "center",
+  "collision": {
+    "shape": "cylinder",
+    "radius": 0.36,
+    "height": 0.83
+  },
+  "notes": "the stubby one: 750 mm across and only 830 tall against the standard drum's 630 x 900. Not squatter than that - see MIN_ASPECT",
+  "tint": "#d9b83a",
+  "tint_name": "yellow"
+}

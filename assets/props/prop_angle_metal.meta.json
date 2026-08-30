@@ -1,0 +1,22 @@
+{
+  "id": "prop_angle_metal",
+  "display_name": "Steel Angle",
+  "family": "girder",
+  "mesh": "res://assets/props/prop_angle_metal.glb",
+  "material": "metal",
+  "mass": 13.875,
+  "volume": 0.005781,
+  "density": 2400.0,
+  "tris": 56,
+  "size": [
+    2.5,
+    0.12,
+    0.12
+  ],
+  "half_height": 0.06,
+  "origin": "center",
+  "collision": {
+    "shape": "convex"
+  },
+  "notes": "120 mm equal angle, 10 mm thick, 10 mm root fillet"
+}

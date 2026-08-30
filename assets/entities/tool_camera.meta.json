@@ -1,0 +1,49 @@
+{
+  "id": "tool_camera",
+  "display_name": "Camera",
+  "mesh": "res://assets/entities/tool_camera.glb",
+  "material": "metal",
+  "mass": 4.925,
+  "tris": 420,
+  "size": [
+    0.233,
+    0.124,
+    0.12
+  ],
+  "half_height": 0.062,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      0.233,
+      0.124,
+      0.12
+    ]
+  },
+  "shared_materials": {
+    "metal": "res://assets/materials/mat_prop_metal.tres"
+  },
+  "mass_breakdown": [
+    "metal 4.92 kg (0.00205 m3 solid)",
+    "glass 0.01 kg (0.00002 m3 solid)",
+    "tally 0.00 kg (0.00000 m3 solid)"
+  ],
+  "notes": "bolted foot at -X, looks along +X; the tally lamp lights while somebody is watching through it (hard rule 6)",
+  "eye_local": [
+    0.1205,
+    0.0,
+    0.0
+  ],
+  "lens_local": [
+    0.1165,
+    0.0,
+    0.0
+  ],
+  "length": 0.233,
+  "surfaces": [
+    "metal",
+    "glass",
+    "tally"
+  ],
+  "lit_surface": "tally"
+}

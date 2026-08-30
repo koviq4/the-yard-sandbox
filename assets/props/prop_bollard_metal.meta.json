@@ -1,0 +1,24 @@
+{
+  "id": "prop_bollard_metal",
+  "display_name": "Steel Bollard",
+  "family": "road",
+  "mesh": "res://assets/props/prop_bollard_metal.glb",
+  "material": "metal",
+  "mass": 14.521,
+  "volume": 0.00605,
+  "density": 2400.0,
+  "tris": 568,
+  "size": [
+    0.243,
+    1.0,
+    0.243
+  ],
+  "half_height": 0.5,
+  "origin": "center",
+  "collision": {
+    "shape": "cylinder",
+    "radius": 0.1215,
+    "height": 1.0
+  },
+  "notes": "tube post, raised band, capped top, bolted base plate"
+}

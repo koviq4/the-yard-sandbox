@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+; The viewmodel's field coils (§5). `charge` is driven 0 -> 1 by
+; scripts/tools/grip_beam.gd when the tool latches, which is the "visible
+; reaction when firing", and `load` is the mass on the beam (0 = a 3 kg plank,
+; 1 = a 760 kg ramp), which is half of the Grip Beam's WEIGHT CHANNEL.
+;
+; THE THREE ENERGIES ARE A §2.4 / §3 BUDGET AND WERE MEASURED, NOT CHOSEN.
+; At the old hot_energy 2.6 the fired coil rendered #58f8f8 - a turquoise, an
+; invented hue, with green and blue both clipped 5/255 above §2.4's brightest
+; value. See the block in assets/shaders/viewmodel_coil.gdshader for why those
+; are the same fault, and tests/scenarios/critic_grip_weight.gd case 1 for the
+; sweep these came out of and the pixel assertions that hold them.
+
+[ext_resource type="Shader" path="res://assets/shaders/viewmodel_coil.gdshader" id="1_coil"]
+
+[resource]
+resource_name = "mat_viewmodel_coil"
+shader = ExtResource("1_coil")
+shader_parameter/idle_color = Vector3(0.63076, 0.87137, 1)
+shader_parameter/hot_color = Vector3(0.04667, 0.47932, 0.88792)
+shader_parameter/idle_energy = 0.20
+shader_parameter/fire_energy_light = 0.38
+shader_parameter/fire_energy_heavy = 0.8
+shader_parameter/charge = 0.0
+shader_parameter/load = 0.0
+shader_parameter/throb = 0.06
+shader_parameter/throb_load_depth = 2.2
+shader_parameter/throb_rate = 3.1
+shader_parameter/throb_rate_load = 10.0

@@ -1,0 +1,82 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+
+; Shared prop material - METAL. MUST RENDER AS #7d8288 (§3) with a bright, tight
+; highlight.
+;
+; COMMITTED CHOICE, UNCHANGED BY THE MATERIALS WAVE: metallic 0.0 with an
+; explicit strong specular, NOT §5's metallic 1.0. This is a deliberate,
+; measured deviation, not a fudge:
+;
+;   At metallic 1.0 the albedo IS the specular F0 and the surface shows nothing
+;   but its environment. The only environment here is the sky, so every upward
+;   facing point on a steel ball reflects saturated blue - the shipped 0.6
+;   compromise measured rgb(94,100,114) against the palette's rgb(125,130,136),
+;   25% dark with a blue cast, reading as a dark rubber egg and breaking §2.5
+;   "materials are honest". Adding a ReflectionProbe does not fix the hue: the
+;   probe captures the same sky. A sun-facing point on a metallic-1.0 ball would
+;   need an F0 above 1.0 in red to come out neutral grey, which is impossible.
+;   So metallic 1.0 CANNOT render §3's #7d8288, at any albedo, in this rig.
+;
+;   metallic 0.0 + specular 0.85 can, and does: the diffuse term carries the
+;   palette grey and the specular carries the "brushed metal" read. Roughness
+;   stays at §5's 0.45. palette_audit.gd asserts the rendered pixel lands within
+;   15/255 of #7d8288.
+;
+; THE ART PASS THAT HEADER ASKED FOR IS NOW BUILT. It said "the proper long-term
+; fix is still an art-pass brushed-metal albedo + normal bake"; a §9 review then
+; measured the girder at 1.7 m and named the same thing from the other side -
+; "the highlight is uniform with NO DIRECTIONAL ROLL-OFF; it reads as grey card."
+; A uniform highlight is a roughness statement, so metal is the one kind that
+; ships THREE maps (tools/blender/prop_textures.py):
+;
+;   albedo    brushing along the grain, rolled-plate mottle, mill scale,
+;             handling scuffs and a few real scratches. 1024 px/m.
+;   normal    the same relief, ~1 mm peak to peak - shallow, because a brushed
+;             finish only has to BEND the highlight, not cast a shadow.
+;   rough     §5's 0.45 modulated 0.29..0.62 by the brushing. The polished
+;             troughs take the highlight and the dragged ridges kill it, which
+;             IS the brushed look; a scratch goes DOWN in roughness because a
+;             scratch is bright for being smoother, and mill scale goes up.
+;
+; ...and anisotropy, which is what actually smears a highlight along a grain
+; direction. The tangent frame comes from props_lib.unwrap_box()'s cube
+; projection, whose u axis is a horizontal one on every side and end face, so
+; the brushing and the anisotropy agree on every prop in the library without a
+; flowmap and without per-prop authoring.
+;
+; `roughness` below is 1.0 ON PURPOSE and is NOT a change to §5's 0.45: Godot
+; MULTIPLIES roughness_texture by the roughness scalar, so the scalar is unity
+; and the map carries the real value, centred on 0.45. Anything else here
+; silently rescales the whole brushed range.
+;
+; ONE UV UNIT = ONE METRE (unwrap_box), so uv1_scale is 1.0 and a 0.9 m steel
+; crate and an 8 m girder carry the same texel density.
+;
+; PALETTE CALIBRATION. §3's hexes are what the player must SEE, so this albedo
+; number is NOT the palette hex - it is the hex divided by how much light a
+; surface of this orientation actually receives (measured, not modelled, by
+; tests/scenarios/palette_audit.gd; a lit horizontal reads ~1.16x here) AND then
+; divided again by the albedo texture's 0.80 linear mean, because that texture
+; is a neutral multiplier and not a colour (see mat_prop_wood.tres's note and
+; Props.TEXTURE_GAIN). tools/blender/prop_textures.py prints the result.
+
+[ext_resource type="Texture2D" path="res://assets/textures/prop_metal_albedo.png" id="1_alb"]
+[ext_resource type="Texture2D" path="res://assets/textures/prop_metal_normal.png" id="2_nrm"]
+[ext_resource type="Texture2D" path="res://assets/textures/prop_metal_rough.png" id="3_rgh"]
+
+[resource]
+resource_name = "mat_prop_metal"
+albedo_color = Color(0.47012, 0.47484, 0.48538, 1)
+albedo_texture = ExtResource("1_alb")
+roughness = 1.0
+roughness_texture = ExtResource("3_rgh")
+roughness_texture_channel = 0
+metallic = 0.0
+metallic_specular = 0.85
+normal_enabled = true
+normal_texture = ExtResource("2_nrm")
+normal_scale = 1.0
+anisotropy_enabled = true
+anisotropy = 0.55
+texture_filter = 5
+uv1_scale = Vector3(1, 1, 1)

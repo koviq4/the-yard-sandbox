@@ -1,0 +1,35 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Grip Beam viewmodel chassis - §3 building trim #8a8d92, because a shop tool is
+; grey cast metal, not a hero colour. It sits ~0.2 m from the eye and is in
+; EVERY frame the game renders, so it has to obey §2.4 on its own:
+;
+;   * The emission is a FLOOR, not a glow (same trick as mat_black_matte.tres).
+;     A face of this model turned away from the sun sees ambient only; with SSAO
+;     biting in the crevices between the plates and the fins that measured close
+;     to the #1f2126 floor. 0.22 of its own albedo lifts the darkest crevice
+;     clear of it without making the tool look self-lit.
+;
+; NOTE FOR ANYONE COPYING THESE NUMBERS: StandardMaterial3D albedo_color and
+; emission are sRGB, so these are the palette hex straight (138,141,146)/255.
+; The Vector3 uniforms in the beam/coil/state SHADERS are the opposite - those
+; are LINEAR and must not be written as Color. Both conventions are in this
+; project on purpose; see NOTES.md.
+;   * specular is kept modest and roughness high so a grazing highlight on a
+;     bevel cannot clip to #ffffff the way the fluorescent strips once did (see
+;     mat_lamp.tres, and the specular_disabled note in viewmodel_coil.gdshader -
+;     the coils really did clip a frame before that went in).
+;
+; The viewmodel does not cast a shadow - hard rule 7 governs PROPS in the world,
+; and a shadow cast by a tool held against the camera lands on the ground in
+; front of the player as an unreadable smear.
+
+[resource]
+resource_name = "mat_viewmodel_body"
+albedo_color = Color(0.54118, 0.55294, 0.57255, 1)
+roughness = 0.62
+metallic = 0.0
+metallic_specular = 0.25
+emission_enabled = true
+emission = Color(0.54118, 0.55294, 0.57255, 1)
+emission_energy_multiplier = 0.22

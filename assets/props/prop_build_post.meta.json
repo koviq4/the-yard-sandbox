@@ -1,0 +1,27 @@
+{
+  "id": "prop_build_post",
+  "display_name": "Corner Post",
+  "family": "build",
+  "mesh": "res://assets/props/prop_build_post.glb",
+  "material": "wood",
+  "mass": 82.12,
+  "volume": 0.171083,
+  "density": 480.0,
+  "tris": 28,
+  "size": [
+    0.25,
+    2.75,
+    0.25
+  ],
+  "half_height": 1.375,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      0.25,
+      2.75,
+      0.25
+    ]
+  },
+  "notes": "250 mm square post, one storey wall tall; fills the corner two wall panels leave"
+}

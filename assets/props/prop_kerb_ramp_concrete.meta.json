@@ -1,0 +1,22 @@
+{
+  "id": "prop_kerb_ramp_concrete",
+  "display_name": "Dropped Kerb",
+  "family": "road",
+  "mesh": "res://assets/props/prop_kerb_ramp_concrete.glb",
+  "material": "concrete",
+  "mass": 57.0,
+  "volume": 0.03,
+  "density": 1900.0,
+  "tris": 12,
+  "size": [
+    1.0,
+    0.3,
+    0.15
+  ],
+  "half_height": 0.15,
+  "origin": "center",
+  "collision": {
+    "shape": "convex"
+  },
+  "notes": "1 m transition, 300 -> 100 mm"
+}

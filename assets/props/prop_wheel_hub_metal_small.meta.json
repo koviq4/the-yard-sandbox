@@ -1,0 +1,29 @@
+{
+  "id": "prop_wheel_hub_metal_small",
+  "display_name": "Small Wheel Hub",
+  "family": "vehicle",
+  "mesh": "res://assets/props/prop_wheel_hub_metal_small.glb",
+  "material": "metal",
+  "mass": 21.267,
+  "volume": 0.008861,
+  "density": 2400.0,
+  "tris": 476,
+  "size": [
+    0.12,
+    0.4,
+    0.4
+  ],
+  "half_height": 0.2,
+  "origin": "center",
+  "collision": {
+    "shape": "cylinder",
+    "radius": 0.2,
+    "height": 0.12,
+    "rot": [
+      0.0,
+      0.0,
+      90.0
+    ]
+  },
+  "notes": "400 mm wheel, rolls about local X"
+}

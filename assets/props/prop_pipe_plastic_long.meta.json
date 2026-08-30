@@ -1,0 +1,31 @@
+{
+  "id": "prop_pipe_plastic_long",
+  "display_name": "Long Plastic Pipe",
+  "family": "pipe",
+  "mesh": "res://assets/props/prop_pipe_plastic_long.glb",
+  "material": "plastic",
+  "mass": 7.536,
+  "volume": 0.02355,
+  "density": 320.0,
+  "tris": 768,
+  "size": [
+    4.0,
+    0.264,
+    0.264
+  ],
+  "half_height": 0.132,
+  "origin": "center",
+  "collision": {
+    "shape": "cylinder",
+    "radius": 0.11,
+    "height": 4.0,
+    "rot": [
+      0.0,
+      0.0,
+      90.0
+    ]
+  },
+  "notes": "220 mm bore, 8 mm wall, flanged ends, mid-span coupling collar",
+  "tint": "#3d6ec9",
+  "tint_name": "blue"
+}

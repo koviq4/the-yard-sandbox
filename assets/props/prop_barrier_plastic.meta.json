@@ -1,0 +1,24 @@
+{
+  "id": "prop_barrier_plastic",
+  "display_name": "Water Barrier",
+  "family": "road",
+  "mesh": "res://assets/props/prop_barrier_plastic.glb",
+  "material": "plastic",
+  "mass": 22.764,
+  "volume": 0.071136,
+  "density": 320.0,
+  "tris": 40,
+  "size": [
+    1.6,
+    0.75,
+    0.44
+  ],
+  "half_height": 0.375,
+  "origin": "center",
+  "collision": {
+    "shape": "convex"
+  },
+  "notes": "hollow moulded shell, 20 mm wall - empty, so it shoves",
+  "tint": "#d9b83a",
+  "tint_name": "yellow"
+}

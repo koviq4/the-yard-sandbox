@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://bcontextmenu01"]
+
+[ext_resource type="Script" path="res://scripts/ui/context_menu.gd" id="1_ctx"]
+
+; DELIBERATELY ALMOST EMPTY, for the same reason scenes/spawn_menu.tscn and
+; scenes/grip_beam.tscn are: every panel, colour, size and rect in this menu is
+; a TUNED NUMBER that belongs next to the paragraph explaining it, not
+; serialised into a .tscn where nobody can see the argument. The whole UI is
+; built in scripts/ui/context_menu.gd's _ready().
+;
+; It is instanced by the `Sandbox` autoload rather than placed in main.tscn: the
+; session owns it, and scripts/world/main.gd belongs to the spawn-menu wave.
+
+[node name="ContextMenu" type="Node3D"]
+script = ExtResource("1_ctx")

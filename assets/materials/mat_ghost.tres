@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; THE GHOST PREVIEW — §3 "Ghost preview #4a90d9 @ 50%", §2 hard rule 6 ("ghost
+; previews are 50% transparent blue ... if you can't SEE the state, it doesn't
+; exist"). Shared by every tool through ToolManager; a tool never makes its own.
+;
+; Unshaded on purpose: a ghost is a HUD element that happens to live in the
+; world, and one that took the sun would go dark on the shaded side of a prop and
+; read as a real object. Double-sided and depth-drawn-off so the far faces of the
+; ghosted prop show through and it cannot be mistaken for a solid.
+
+[resource]
+resource_name = "mat_ghost"
+transparency = 1
+blend_mode = 0
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.29020, 0.56471, 0.85098, 0.5)

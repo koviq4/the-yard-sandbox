@@ -1,0 +1,54 @@
+{
+  "id": "prop_pipe_elbow_metal",
+  "display_name": "Pipe Elbow",
+  "family": "pipe",
+  "mesh": "res://assets/props/prop_pipe_elbow_metal.glb",
+  "material": "metal",
+  "mass": 33.818,
+  "volume": 0.014091,
+  "density": 2400.0,
+  "tris": 744,
+  "size": [
+    0.79,
+    0.32,
+    0.79
+  ],
+  "half_height": 0.16,
+  "origin": "center",
+  "collision": {
+    "shape": "compound",
+    "parts": [
+      {
+        "shape": "cylinder",
+        "radius": 0.16,
+        "height": 0.71,
+        "rot": [
+          0.0,
+          0.0,
+          90.0
+        ],
+        "offset": [
+          0.04,
+          0.0,
+          0.235
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "radius": 0.16,
+        "height": 0.71,
+        "rot": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "offset": [
+          -0.235,
+          0.0,
+          -0.04
+        ]
+      }
+    ]
+  },
+  "notes": "90 deg elbow, collides as two cylinders"
+}

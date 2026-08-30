@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+; THE tool zap (§3 "Multi-Tool zap #f2d43d — spark burst + afterglow ring").
+; Shared by every tool: scripts/tools/tool_zap.gd hangs this on both the spark
+; mesh and the ring mesh and modulates brightness through VERTEX COLOUR, so one
+; resource covers every zap in the game.
+;
+; `tint` is a LINEAR Vector3, not a Color — see the header of tool_fx.gdshader.
+
+[ext_resource type="Shader" path="res://assets/shaders/tool_fx.gdshader" id="1_toolfx"]
+
+[resource]
+resource_name = "mat_tool_zap"
+render_priority = 3
+shader = ExtResource("1_toolfx")
+shader_parameter/tint = Vector3(0.88788, 0.65842, 0.04666)

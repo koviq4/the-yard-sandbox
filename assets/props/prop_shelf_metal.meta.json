@@ -1,0 +1,102 @@
+{
+  "id": "prop_shelf_metal",
+  "display_name": "Steel Shelving",
+  "family": "furniture",
+  "mesh": "res://assets/props/prop_shelf_metal.glb",
+  "material": "metal",
+  "mass": 89.825,
+  "volume": 0.037427,
+  "density": 2400.0,
+  "tris": 96,
+  "size": [
+    1.0,
+    1.8,
+    0.4
+  ],
+  "half_height": 0.9,
+  "origin": "center",
+  "collision": {
+    "shape": "compound",
+    "parts": [
+      {
+        "shape": "box",
+        "size": [
+          0.04,
+          1.8,
+          0.4
+        ],
+        "offset": [
+          -0.48,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.04,
+          1.8,
+          0.4
+        ],
+        "offset": [
+          0.48,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.92,
+          0.022,
+          0.32
+        ],
+        "offset": [
+          0.0,
+          -0.76,
+          0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.92,
+          0.022,
+          0.32
+        ],
+        "offset": [
+          0.0,
+          -0.28,
+          0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.92,
+          0.022,
+          0.32
+        ],
+        "offset": [
+          0.0,
+          0.2,
+          0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.92,
+          0.022,
+          0.32
+        ],
+        "offset": [
+          0.0,
+          0.72,
+          0.0
+        ]
+      }
+    ]
+  },
+  "notes": "4 uprights, 4 shelves; each shelf is its own collider so a crate can actually sit on one"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "tool_balloon",
+  "display_name": "Balloon",
+  "mesh": "res://assets/entities/tool_balloon.glb",
+  "material": "rubber",
+  "mass": 0.675,
+  "tris": 1664,
+  "size": [
+    0.713,
+    0.62,
+    0.62
+  ],
+  "half_height": 0.31,
+  "origin": "center",
+  "collision": {
+    "shape": "sphere",
+    "radius": 0.31,
+    "offset": [
+      0.0465,
+      0.0,
+      0.0
+    ]
+  },
+  "shared_materials": {
+    "cord": "res://assets/materials/mat_rope.tres"
+  },
+  "mass_breakdown": [
+    "balloon 0.67 kg (1.1736 m2 x 0.6 mm shell)",
+    "cord 0.01 kg (0.00003 m3 solid)"
+  ],
+  "notes": "pear envelope, tie collar at -X tip; tool recolours ent_balloon",
+  "neck_local": [
+    -0.3565,
+    0.0,
+    0.0
+  ],
+  "radius": 0.31
+}

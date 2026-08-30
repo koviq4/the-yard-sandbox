@@ -1,0 +1,48 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+; THE WEAPON COIL — the charge ring on every device in the weapons tab.
+;
+; Same shader as the Grip Beam's field coils (assets/shaders/viewmodel_coil.gdshader),
+; a different corner of §3. `charge` is driven 0 -> 1 by scripts/tools/weapon_tool.gd
+; from `ready_fraction()`, so the ring BURNS when the weapon will fire on the next
+; click and GUTTERS OUT while it cycles. That is hard rule 6 for a weapon: there is
+; no ammunition in this game (see the header of scripts/tools/firearm_tool.gd), so
+; readiness is the whole of a weapon's state and this ring is where you read it.
+;
+; THE HUES ARE §3's THRUSTER FLAME PAIR, `#ffb84a` -> `#f25c3d`, and neither is
+; invented. §3 hands `#3db8f2` to the Grip Beam and `#f2d43d` to the Multi-Tool
+; zap; the flame is the remaining palette family that already means stored energy,
+; and giving the whole weapon family one hue makes "the amber tool is the one that
+; hurts things" readable from the corner of the frame. Idle is the COOLER of the
+; pair at low energy (a ram that has just fired is a spent ram) and charged is the
+; hot one.
+;
+; THE ENERGY IS A §2.4 BUDGET, and the argument is the one in the shader's own
+; header. Amber is BLUE-STARVED (linear b = 0.0685) exactly as the beam is
+; red-starved, so this ring can sit well up the range without any two channels
+; clipping together — which is what produced the turquoise that cost the Grip
+; Beam's coils a wave. At fire_energy 0.55 the lit ring renders about
+; rgb(203, 146, 55): §3's `#ffb84a` at value, with 40 levels of headroom under
+; §2.4's `#f2f3f0` on the leading channel and the other two nowhere near it.
+; tests/scenarios/weapon_fire.gd counts pixels over that ceiling on a real frame
+; with the device in shot and it must stay at 0.
+;
+; `load` is unused here — a weapon carries no mass on a beam — so both fire
+; energies are the same number and the `load` uniform can never move the colour.
+
+[ext_resource type="Shader" path="res://assets/shaders/viewmodel_coil.gdshader" id="1_coil"]
+
+[resource]
+resource_name = "mat_weapon_coil"
+shader = ExtResource("1_coil")
+shader_parameter/idle_color = Vector3(0.888, 0.1071, 0.0466)
+shader_parameter/hot_color = Vector3(1.0, 0.4794, 0.0685)
+shader_parameter/idle_energy = 0.14
+shader_parameter/fire_energy_light = 0.55
+shader_parameter/fire_energy_heavy = 0.55
+shader_parameter/charge = 1.0
+shader_parameter/load = 0.0
+shader_parameter/throb = 0.05
+shader_parameter/throb_load_depth = 0.0
+shader_parameter/throb_rate = 2.6
+shader_parameter/throb_rate_load = 2.6

@@ -1,0 +1,71 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+; Grass-card tufts. §5: "sparse grass-card tufts near the plaza edge ONLY
+; (performance)" - Yard._build_grass_tufts draws the whole band as a single
+; MultiMesh, one draw call, in a ring just outside the plaza curb.
+;
+; The card texture is drawn blade by blade in tools/blender/terrain_textures.py
+; (quadratic Beziers, tapered, exact - not painted), tinted from §3's grass
+; #6b8f3e at the root to a dry #8f9450 at the tip, so a tuft is inside the
+; palette at both ends.
+;
+; ALPHA SCISSOR, not alpha blend: scissored cards sort correctly against each
+; other and against the world at any angle, and they still write depth, so the
+; band reads as geometry rather than as a decal. It also keeps them in the
+; opaque pass, which is what makes 1,800 of them affordable (§9).
+;
+; Vertex colour is albedo: the MultiMesh gives every instance its own slight
+; tint and value, centred on 1.0 so the BAND's mean is the calibration below
+; and its spread is hard rule 8 (see Yard._build_grass_tufts).
+;
+; ---------------------------------------------------------------------------
+; CULL_BACK, AND THE MESH CARRIES BOTH WINDINGS ITSELF. THIS IS THE WHOLE FIX.
+;
+; A visual critic measured the shipped band at rgb(40,50,20), luminance 46
+; against the 125 of the sunlit grass it stands in - 0.37x, a 93/255 excursion
+; below §3 - and called it a black scabby fringe around the plaza. Worse, the
+; two quads of one crossed card rendered at wildly different values, so the band
+; read as black-and-white striped paper cutouts.
+;
+; The cause was `cull_mode = disabled`. A double-sided material makes Godot
+; NEGATE the shading normal on every back-facing fragment, and this card's
+; normals point UP, so on the far quad of every tuft the normal flipped to point
+; at the ground and the quad received no sun at all. Yard._tuft_card_mesh now
+; emits both windings as real geometry, so nothing is ever back-facing and no
+; normal is ever flipped - and every vertex normal is Vector3.UP exactly, the
+; same on both quads, which is what the header of that function is about.
+;
+; albedo_color IS A GAIN, NOT A TINT, and it is SOLVED, not chosen. With
+; straight-up normals a tuft receives exactly the light a flat patch of ground
+; receives, so "the band measures the same as the ground" reduces to "the card
+; has the same mean albedo as the ground", which is one scalar.
+; report_tuft() in tools/blender/terrain_textures.py prints it every run:
+;
+;     card mean albedo rgb(72.2,94.2,32.8)   ground albedo rgb(85.2,117.0,39.1)
+;     luminance scalar 1.5549  ->  albedo_color = 1.21303 sRGB
+;     a covered texel then renders at x0.840 (darkest blade root) to x1.184
+;     (brightest sunlit tip) of the ground's own rendered value
+;
+; The old value was 0.80 - a DARKENING, stacked on top of an instance colour
+; that averaged 0.89 and on the flipped normal above. Three multipliers all
+; pulling the same way is how a band lands at 0.37x. If you regenerate
+; grass_tuft.png you MUST paste the new scalar here.
+;
+; tests/scenarios/surface_detail.gd holds this permanently: on the plaza-edge
+; frame the tuft band's median must sit within 15/255 of the open grass in the
+; same frame, and effectively no grass pixel may fall below 0.70x the frame's
+; grass median.
+
+[ext_resource type="Texture2D" path="res://assets/textures/grass_tuft.png" id="1_tuft"]
+
+[resource]
+resource_name = "mat_grass_tuft"
+transparency = 2
+alpha_scissor_threshold = 0.5
+cull_mode = 0
+albedo_color = Color(1.21303, 1.21303, 1.21303, 1)
+albedo_texture = ExtResource("1_tuft")
+vertex_color_use_as_albedo = true
+roughness = 0.95
+metallic = 0.0
+texture_filter = 5

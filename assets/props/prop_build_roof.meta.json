@@ -1,0 +1,22 @@
+{
+  "id": "prop_build_roof",
+  "display_name": "Gable Roof Unit",
+  "family": "build",
+  "mesh": "res://assets/props/prop_build_roof.glb",
+  "material": "wood",
+  "mass": 220.558,
+  "volume": 0.459496,
+  "density": 480.0,
+  "tris": 20,
+  "size": [
+    2.5,
+    1.25,
+    2.5
+  ],
+  "half_height": 0.625,
+  "origin": "center",
+  "collision": {
+    "shape": "convex"
+  },
+  "notes": "45 deg gable over one whole 2.50 x 2.50 m room, walls included; 1.25 m to the ridge, 40 mm shell, open soffit"
+}

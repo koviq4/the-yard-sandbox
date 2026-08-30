@@ -1,0 +1,29 @@
+{
+  "id": "prop_pipe_metal_short",
+  "display_name": "Short Steel Pipe",
+  "family": "pipe",
+  "mesh": "res://assets/props/prop_pipe_metal_short.glb",
+  "material": "metal",
+  "mass": 30.915,
+  "volume": 0.012881,
+  "density": 2400.0,
+  "tris": 576,
+  "size": [
+    1.0,
+    0.364,
+    0.364
+  ],
+  "half_height": 0.182,
+  "origin": "center",
+  "collision": {
+    "shape": "cylinder",
+    "radius": 0.16,
+    "height": 1.0,
+    "rot": [
+      0.0,
+      0.0,
+      90.0
+    ]
+  },
+  "notes": "320 mm bore, 12 mm wall, flanged ends"
+}

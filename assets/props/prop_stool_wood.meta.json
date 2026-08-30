@@ -1,0 +1,73 @@
+{
+  "id": "prop_stool_wood",
+  "display_name": "Wooden Stool",
+  "family": "furniture",
+  "mesh": "res://assets/props/prop_stool_wood.glb",
+  "material": "wood",
+  "mass": 4.311,
+  "volume": 0.008981,
+  "density": 480.0,
+  "tris": 128,
+  "size": [
+    0.38,
+    0.5,
+    0.38
+  ],
+  "half_height": 0.25,
+  "origin": "center",
+  "collision": {
+    "shape": "compound",
+    "parts": [
+      {
+        "shape": "cylinder",
+        "radius": 0.19,
+        "height": 0.05,
+        "offset": [
+          0.0,
+          0.225,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.05,
+          0.45,
+          0.05
+        ],
+        "offset": [
+          0.13,
+          -0.025,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.05,
+          0.45,
+          0.05
+        ],
+        "offset": [
+          -0.065,
+          -0.025,
+          -0.11258
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.05,
+          0.45,
+          0.05
+        ],
+        "offset": [
+          -0.065,
+          -0.025,
+          0.11258
+        ]
+      }
+    ]
+  },
+  "notes": "round top, 3 legs"
+}

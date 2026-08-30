@@ -1,0 +1,79 @@
+{
+  "id": "prop_build_railing",
+  "display_name": "Railing",
+  "family": "build",
+  "mesh": "res://assets/props/prop_build_railing.glb",
+  "material": "metal",
+  "mass": 69.523,
+  "volume": 0.028968,
+  "density": 2400.0,
+  "tris": 84,
+  "size": [
+    2.0,
+    1.0,
+    0.25
+  ],
+  "half_height": 0.5,
+  "origin": "center",
+  "collision": {
+    "shape": "compound",
+    "parts": [
+      {
+        "shape": "box",
+        "size": [
+          0.02,
+          1.0,
+          0.25
+        ],
+        "offset": [
+          -0.99,
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.02,
+          1.0,
+          0.25
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.02,
+          1.0,
+          0.25
+        ],
+        "offset": [
+          0.99,
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          2.0,
+          0.06,
+          0.06
+        ],
+        "offset": [
+          0.0,
+          0.45,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          2.0,
+          0.06,
+          0.06
+        ]
+      }
+    ]
+  },
+  "notes": "2.00 m guard rail, 1.00 m tall: 3 flat-bar stanchions and 2 rails, collides as all five"
+}

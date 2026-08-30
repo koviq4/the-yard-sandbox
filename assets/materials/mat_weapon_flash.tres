@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+; THE MUZZLE FLASH. The same shader every tool zap in this game is drawn with
+; (assets/shaders/tool_fx.gdshader), at a different tint.
+;
+; `tint` is §3's thruster flame `#ffb84a` as a LINEAR Vector3 — the shader's own
+; header explains why a Color would be linearised twice. Its blue is 0.0685
+; against a red of 1.0, and that fifteen-to-one starvation is the entire hard
+; rule 4 budget: the flash crosses §4's glow_hdr_threshold of 1.5 on luminance
+; while the blue channel stays in the seventies, so the bloom it feeds is amber
+; and pure white is arithmetically unreachable. Raising blue spends that budget.
+;
+; The geometry is FLAT CARDS and the material is `cull_disabled` (the shader's
+; render_mode), which costs nothing here for the reason that header gives: only
+; one side of a flat card is ever visible at a pixel. A cone or a sphere at the
+; muzzle would be convex, would draw its front wall and its back wall into the
+; same pixel, and would double the red channel — which is precisely how
+; beam.gdshader broke this rule once already.
+;
+; render_priority 3 matches mat_tool_zap.tres so a flash and a zap on the same
+; frame sort against each other the way two zaps do.
+
+[ext_resource type="Shader" path="res://assets/shaders/tool_fx.gdshader" id="1_toolfx"]
+
+[resource]
+resource_name = "mat_weapon_flash"
+render_priority = 3
+shader = ExtResource("1_toolfx")
+shader_parameter/tint = Vector3(1.0, 0.4794, 0.0685)

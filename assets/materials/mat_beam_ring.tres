@@ -1,0 +1,80 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+; THE CARRY RINGS - the third-person half of the Grip Beam's presentation.
+;
+; Five hoops travelling from the emitter out to the prop, drawn on the SAME
+; beam.gdshader as the core and the halo (extend, never duplicate - §5), on a
+; unit TorusMesh whose axis is the beam. The tube collapses to nothing when the
+; beam is seen end-on, which is exactly the third-person case; a hoop AROUND
+; that axis is at its widest in the same geometry. See the CARRY RINGS block in
+; scripts/tools/grip_beam.gd for the measurements.
+;
+; `gain` is an instance uniform, set per hoop by the tool, so all five share this
+; one resource. Uniforms are LINEAR Vector3, never Color - see beam.gdshader.
+;
+; ENERGY 0.72 AND core_bias 8.0 ARE A HARD RULE 4 BUDGET, not taste. At 1.15/5.0
+; a hoop crossing the sunlit top face of a carried crate put 20 pure-#ffffff
+; pixels in a real third-person frame - additive white-hot #d0f0ff on top of an
+; already bright surface. Below the halo's own 1.2, and with the hot line
+; confined as tightly as the halo confines its, the same frame measures zero.
+; critic_grip_views test 3 counts those pixels on every run.
+;
+; core_color IS NOT #d0f0ff ON THIS MATERIAL, AND THAT IS THE HARD-RULE-4 FIX.
+; The core rod and the halo keep §3's core white; the HOOPS do not. A §9 review
+; measured a live breach in the third-person carry - critic_final_D02, 185 px
+; above #f2f3f0 with 25 of them pure #ffffff in a 55 x 92 box at the grab point,
+; and 322 px over the ceiling on the heavy carry beside it - and the frame says
+; why: in third person the player is looking NORTH at the white block, so the
+; hoops are additive light landing on §2.4's brightest surface. #e8e8e2 plus a
+; near-white hot line has nowhere left to go.
+;
+; beam.gdshader's own header names the lever: "#3db8f2 is red-starved (linear
+; r = 0.047), which is what lets the beam blow past the glow threshold on
+; luminance while its RED channel stays far below 255 - i.e. it blooms without
+; ever producing the pure white hard rule 4 forbids. Keep any energy increase on
+; the blue-dominant colours." Pure white needs all THREE channels at 255, and so
+; does the #f2f3f0 ceiling, so a hot line with no red in it cannot make either.
+;
+; SWEPT, NOT GUESSED, on one live carry with nothing but this parameter moving,
+; worst frame of nine spread over a full pass of the hoop train
+; (tests/scenarios/beam_white.gd, which now carries the whole table):
+;
+;   core_color            energy   light carry        heavy carry
+;   (.63,.87,1) #d0f0ff    0.72    88 white, 343 over  29 white, 403 over
+;   (.63,.87,1) #d0f0ff    0.55    29 white, 153 over   0 white, 205 over
+;   (.40,.72,1)            0.72    16 white,  97 over   0 white, 107 over
+;   (.25,.60,1)            0.72     0 white,  18 over   0 white,   0 over
+;   (.16,.50,1)            0.72     0 white,   7 over   0 white,   0 over
+;
+; The second row is the control and it is the interesting one: DIMMING THE HOOPS
+; DOES NOT FIX THIS. A 24% energy cut still leaves 29 pure-white pixels, and it
+; costs beam pixels, which are the weight channel's read. Recolouring costs
+; nothing: energy stays at 0.72 and the hoops are the same size and the same
+; count they were. (0.16, 0.50, 1.0) linear is #6ebbff in sRGB - a shade between
+; §3's beam #3db8f2 and its core #d0f0ff, derived from the palette rather than
+; invented (§3: "derive tints and shades from these").
+;
+; IT CAME DOWN FROM 0.85 WHEN THE WEIGHT CHANNEL LANDED, and the reason is
+; crowding rather than brightness. There are now up to eight travelling hoops
+; plus a stack of four grip collars instead of five hoops, and in third person
+; the camera looks along the beam's axis so they all project as CONCENTRIC
+; circles about one centre - several land on the same screen ring and an additive
+; material sums them there. Measured: 106 pure-#ffffff pixels in a real
+; third-person frame at 0.85 with the crowd term absent. The fix is in two
+; halves, both of which keep the SUM at a pixel where it was: this energy, and
+; GripBeam.RING_CROWD_GAIN, which halves the per-hoop gain as the count doubles.
+
+[ext_resource type="Shader" path="res://assets/shaders/beam.gdshader" id="1_beam"]
+
+[resource]
+resource_name = "mat_beam_ring"
+render_priority = 2
+shader = ExtResource("1_beam")
+shader_parameter/core_color = Vector3(0.16, 0.5, 1)
+shader_parameter/edge_color = Vector3(0.04667, 0.47932, 0.88792)
+shader_parameter/energy = 0.72   ; the tool multiplies this by the per-hoop gain
+shader_parameter/falloff = 0.9
+shader_parameter/core_bias = 8.0 ; a thin #d0f0ff line down the middle of the hoop
+shader_parameter/ripple_amount = 0.09
+shader_parameter/ripple_freq = 9.0
+shader_parameter/ripple_speed = 4.0

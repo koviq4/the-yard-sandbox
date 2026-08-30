@@ -1,0 +1,57 @@
+{
+  "id": "tool_hoverball",
+  "display_name": "Hoverball",
+  "mesh": "res://assets/entities/tool_hoverball.glb",
+  "material": "plastic",
+  "mass": 5.201,
+  "tris": 1128,
+  "size": [
+    0.42,
+    0.37,
+    0.37
+  ],
+  "half_height": 0.185,
+  "origin": "center",
+  "collision": {
+    "shape": "compound",
+    "parts": [
+      {
+        "shape": "sphere",
+        "radius": 0.185,
+        "offset": [
+          0.025,
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.073,
+          0.115,
+          0.115
+        ],
+        "offset": [
+          -0.1665,
+          0.0,
+          -0.0
+        ]
+      }
+    ]
+  },
+  "shared_materials": {
+    "metal": "res://assets/materials/mat_prop_metal.tres"
+  },
+  "mass_breakdown": [
+    "plastic_b 0.29 kg (0.2976 m2 x 3.0 mm shell)",
+    "metal 4.91 kg (0.00205 m3 solid)"
+  ],
+  "notes": "bolted foot at -X, gimballed ball at +X; lifts along WORLD up",
+  "ball_local": [
+    0.0365,
+    0.0,
+    0.0
+  ],
+  "radius": 0.185,
+  "length": 0.383
+}

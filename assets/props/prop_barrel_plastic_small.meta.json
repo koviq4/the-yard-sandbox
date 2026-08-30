@@ -1,0 +1,26 @@
+{
+  "id": "prop_barrel_plastic_small",
+  "display_name": "Small Plastic Drum",
+  "family": "barrel",
+  "mesh": "res://assets/props/prop_barrel_plastic_small.glb",
+  "material": "plastic",
+  "mass": 7.35,
+  "volume": 0.022968,
+  "density": 320.0,
+  "tris": 1784,
+  "size": [
+    0.4832,
+    0.7,
+    0.4832
+  ],
+  "half_height": 0.35,
+  "origin": "center",
+  "collision": {
+    "shape": "cylinder",
+    "radius": 0.22,
+    "height": 0.7
+  },
+  "notes": "16 mm shell, rolled rim both ends, 4 rolling hoops",
+  "tint": "#d9b83a",
+  "tint_name": "yellow"
+}

@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Screenshot-room walls - #141519, the one place §2.4 allows going this dark.
+; Matte so nothing bounces; the hanging omni is the only light in the room.
+;
+; The emission is a FLOOR, not a glow. Sky ambient alone leaves an unlit face of
+; this material at about rgb(15,16,18) - the doorway seen from the plaza measured
+; rgb(9,14,21), past the §2.4 exception, let alone the #1f2126 floor. 0.9 lifts
+; it to roughly #1d2025: still the near-black §6 asks for, never below the
+; exception. Emission does not bounce, so §4's "matte near-black walls kill
+; bounce" still holds.
+
+[resource]
+resource_name = "mat_black_matte"
+albedo_color = Color(0.07843, 0.08235, 0.09804, 1)
+roughness = 1.0
+metallic = 0.0
+emission_enabled = true
+emission = Color(0.07843, 0.08235, 0.09804, 1)
+emission_energy_multiplier = 0.9

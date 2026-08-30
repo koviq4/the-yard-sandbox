@@ -1,0 +1,24 @@
+{
+  "id": "prop_cone_traffic",
+  "display_name": "Traffic Cone",
+  "family": "road",
+  "mesh": "res://assets/props/prop_cone_traffic.glb",
+  "material": "plastic",
+  "mass": 7.442,
+  "volume": 0.023256,
+  "density": 320.0,
+  "tris": 192,
+  "size": [
+    0.36,
+    0.645,
+    0.36
+  ],
+  "half_height": 0.3225,
+  "origin": "center",
+  "collision": {
+    "shape": "convex"
+  },
+  "notes": "moulded cone on a weighted square base",
+  "tint": "#c94f3d",
+  "tint_name": "red"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "ent_barrel_explosive",
+  "display_name": "Explosive Barrel",
+  "mesh": "res://assets/entities/ent_barrel_explosive.glb",
+  "material": "metal",
+  "mass": 53.598,
+  "tris": 1828,
+  "size": [
+    0.6648,
+    0.926,
+    0.6648
+  ],
+  "half_height": 0.463,
+  "origin": "center",
+  "collision": {
+    "shape": "cylinder",
+    "radius": 0.3,
+    "height": 0.9,
+    "offset": [
+      0.0,
+      -0.013,
+      -0.0
+    ]
+  },
+  "shared_materials": {},
+  "mass_breakdown": [
+    "steel 52.12 kg (5.5683 m2 x 1.2 mm shell)",
+    "hazard 0.91 kg (0.00285 m3 solid)",
+    "cap 0.57 kg (0.00024 m3 solid)"
+  ],
+  "notes": "detonates on a hard impact or when caught in another blast; reuses DynamiteLink's blast, it does not have one of its own",
+  "surfaces": [
+    "steel",
+    "hazard",
+    "cap"
+  ],
+  "interact": "explode",
+  "blast_radius": 7.0,
+  "blast_strength": 2600.0,
+  "trigger_speed": 5.5
+}

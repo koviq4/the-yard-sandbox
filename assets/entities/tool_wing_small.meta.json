@@ -1,0 +1,51 @@
+{
+  "id": "tool_wing_small",
+  "display_name": "Tail panel",
+  "mesh": "res://assets/entities/tool_wing_small.glb",
+  "material": "plastic",
+  "mass": 4.494,
+  "tris": 172,
+  "size": [
+    1.837,
+    0.079,
+    0.62
+  ],
+  "half_height": 0.0395,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      1.837,
+      0.079,
+      0.62
+    ],
+    "offset": [
+      0.0005,
+      -0.0015,
+      -0.0
+    ]
+  },
+  "shared_materials": {
+    "metal": "res://assets/materials/mat_prop_metal.tres"
+  },
+  "mass_breakdown": [
+    "plastic_y 3.03 kg (2.3692 m2 x 4.0 mm shell)",
+    "metal 1.26 kg (0.00052 m3 solid)",
+    "plastic_b 0.20 kg (0.00064 m3 solid)"
+  ],
+  "notes": "symmetric aerofoil panel; span is +X, chord is -Z, lift normal is +Y",
+  "span": 1.8,
+  "chord": 0.62,
+  "area": 1.116,
+  "thickness": 0.076,
+  "tip_local": [
+    0.9,
+    0.0,
+    0.0
+  ],
+  "root_local": [
+    -0.9,
+    0.0,
+    0.0
+  ]
+}

@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; Dry grass patches. MUST RENDER AS #8f9450. Used on the hill ring so the bounds
+; read as varied rather than one flat green (hard rule 8).
+; PALETTE CALIBRATION. §3's hexes are what the player must SEE, so these albedo
+; numbers are NOT the palette hex - they are the hex divided by how much light a
+; surface of this orientation actually receives (measured, not modelled, by
+; tests/scenarios/palette_audit.gd). A lit horizontal reads ~1.30x its albedo
+; here; a lit vertical ~0.80x. The palette hex each material must RENDER as is
+; named on the line below.
+
+[resource]
+resource_name = "mat_grass_dry"
+albedo_color = Color(0.4546, 0.4816, 0.2229, 1)
+roughness = 0.95
+metallic = 0.0

@@ -1,0 +1,615 @@
+{
+  "id": "ragdoll_humanoid",
+  "display_name": "Ragdoll",
+  "mesh": "res://assets/ragdoll/ragdoll_humanoid.glb",
+  "height": 1.78,
+  "origin": "feet",
+  "density": 1000.0,
+  "total_mass": 79.347,
+  "tris": 4162,
+  "surfaces": [
+    "mat_rag_skin",
+    "mat_rag_shirt",
+    "mat_rag_pants",
+    "mat_rag_boots",
+    "mat_rag_dark"
+  ],
+  "outfits": [
+    {
+      "id": "yard_blue",
+      "name": "Yard Blue",
+      "shirt": "#3d5a80",
+      "pants": "#5c6e4a",
+      "boots": "#6e4a52"
+    },
+    {
+      "id": "yard_maroon",
+      "name": "Yard Maroon",
+      "shirt": "#6e4a52",
+      "pants": "#5c6e4a",
+      "boots": "#4a4c52"
+    },
+    {
+      "id": "yard_olive",
+      "name": "Yard Olive",
+      "shirt": "#5c6e4a",
+      "pants": "#3d5a80",
+      "boots": "#6e4a52"
+    }
+  ],
+  "bodies": [
+    {
+      "bone": "pelvis",
+      "parent": "",
+      "shape": "box",
+      "centre": [
+        0.0,
+        1.02,
+        -0.0
+      ],
+      "mass": 13.86,
+      "volume": 0.01386,
+      "size": [
+        0.3,
+        0.22,
+        0.21
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "joint": null
+    },
+    {
+      "bone": "torso",
+      "parent": "pelvis",
+      "shape": "box",
+      "centre": [
+        0.0,
+        1.295,
+        -0.0
+      ],
+      "mass": 26.18,
+      "volume": 0.02618,
+      "size": [
+        0.34,
+        0.35,
+        0.22
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "joint": {
+        "type": "6dof",
+        "pos": [
+          0.0,
+          1.13,
+          -0.0
+        ],
+        "x": [
+          0.0,
+          1.0,
+          -0.0
+        ],
+        "z": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "limits": {
+          "x": [
+            -28.0,
+            28.0
+          ],
+          "y": [
+            -22.0,
+            22.0
+          ],
+          "z": [
+            -30.0,
+            18.0
+          ]
+        }
+      }
+    },
+    {
+      "bone": "head",
+      "parent": "torso",
+      "shape": "capsule",
+      "centre": [
+        0.0,
+        1.618,
+        -0.004
+      ],
+      "mass": 5.6321,
+      "volume": 0.005632,
+      "radius": 0.098,
+      "height": 0.252,
+      "axis": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "joint": {
+        "type": "6dof",
+        "pos": [
+          0.0,
+          1.47,
+          -0.0
+        ],
+        "x": [
+          0.0,
+          1.0,
+          -0.0
+        ],
+        "z": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "limits": {
+          "x": [
+            -60.0,
+            60.0
+          ],
+          "y": [
+            -32.0,
+            32.0
+          ],
+          "z": [
+            -45.0,
+            22.0
+          ]
+        }
+      }
+    },
+    {
+      "bone": "upper_arm_r",
+      "parent": "torso",
+      "shape": "capsule",
+      "centre": [
+        0.2225,
+        1.2775,
+        -0.0
+      ],
+      "mass": 2.3167,
+      "volume": 0.002317,
+      "radius": 0.055,
+      "height": 0.28045,
+      "axis": [
+        0.19612,
+        -0.98058,
+        -0.0
+      ],
+      "joint": {
+        "type": "6dof",
+        "pos": [
+          0.195,
+          1.415,
+          -0.0
+        ],
+        "x": [
+          0.19612,
+          -0.98058,
+          -0.0
+        ],
+        "z": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "limits": {
+          "x": [
+            -70.0,
+            70.0
+          ],
+          "y": [
+            -88.0,
+            35.0
+          ],
+          "z": [
+            -60.0,
+            150.0
+          ]
+        }
+      }
+    },
+    {
+      "bone": "lower_arm_r",
+      "parent": "upper_arm_r",
+      "shape": "capsule",
+      "centre": [
+        0.275,
+        1.0125,
+        -0.0
+      ],
+      "mass": 1.6493,
+      "volume": 0.001649,
+      "radius": 0.048,
+      "height": 0.25986,
+      "axis": [
+        0.19241,
+        -0.98131,
+        -0.0
+      ],
+      "joint": {
+        "type": "6dof",
+        "pos": [
+          0.25,
+          1.14,
+          -0.0
+        ],
+        "x": [
+          0.19241,
+          -0.98131,
+          -0.0
+        ],
+        "z": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "limits": {
+          "x": [
+            -70.0,
+            70.0
+          ],
+          "y": [
+            0.0,
+            0.0
+          ],
+          "z": [
+            -6.0,
+            145.0
+          ]
+        }
+      }
+    },
+    {
+      "bone": "upper_leg_r",
+      "parent": "pelvis",
+      "shape": "capsule",
+      "centre": [
+        0.104,
+        0.71,
+        -0.0
+      ],
+      "mass": 7.7189,
+      "volume": 0.007719,
+      "radius": 0.082,
+      "height": 0.42008,
+      "axis": [
+        0.01904,
+        -0.99982,
+        -0.0
+      ],
+      "joint": {
+        "type": "6dof",
+        "pos": [
+          0.1,
+          0.92,
+          -0.0
+        ],
+        "x": [
+          0.01904,
+          -0.99982,
+          -0.0
+        ],
+        "z": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "limits": {
+          "x": [
+            -40.0,
+            40.0
+          ],
+          "y": [
+            -50.0,
+            25.0
+          ],
+          "z": [
+            -25.0,
+            105.0
+          ]
+        }
+      }
+    },
+    {
+      "bone": "lower_leg_r",
+      "parent": "upper_leg_r",
+      "shape": "capsule",
+      "centre": [
+        0.11,
+        0.3,
+        -0.0
+      ],
+      "mass": 5.1524,
+      "volume": 0.005152,
+      "radius": 0.068,
+      "height": 0.40002,
+      "axis": [
+        0.01,
+        -0.99995,
+        -0.0
+      ],
+      "joint": {
+        "type": "6dof",
+        "pos": [
+          0.108,
+          0.5,
+          -0.0
+        ],
+        "x": [
+          0.01,
+          -0.99995,
+          -0.0
+        ],
+        "z": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "limits": {
+          "x": [
+            -15.0,
+            15.0
+          ],
+          "y": [
+            0.0,
+            0.0
+          ],
+          "z": [
+            -150.0,
+            6.0
+          ]
+        }
+      }
+    },
+    {
+      "bone": "upper_arm_l",
+      "parent": "torso",
+      "shape": "capsule",
+      "centre": [
+        -0.2225,
+        1.2775,
+        -0.0
+      ],
+      "mass": 2.3167,
+      "volume": 0.002317,
+      "radius": 0.055,
+      "height": 0.28045,
+      "axis": [
+        -0.19612,
+        -0.98058,
+        -0.0
+      ],
+      "joint": {
+        "type": "6dof",
+        "pos": [
+          -0.195,
+          1.415,
+          -0.0
+        ],
+        "x": [
+          -0.19612,
+          -0.98058,
+          -0.0
+        ],
+        "z": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "limits": {
+          "x": [
+            -70.0,
+            70.0
+          ],
+          "y": [
+            -35.0,
+            88.0
+          ],
+          "z": [
+            -60.0,
+            150.0
+          ]
+        }
+      }
+    },
+    {
+      "bone": "lower_arm_l",
+      "parent": "upper_arm_l",
+      "shape": "capsule",
+      "centre": [
+        -0.275,
+        1.0125,
+        -0.0
+      ],
+      "mass": 1.6493,
+      "volume": 0.001649,
+      "radius": 0.048,
+      "height": 0.25986,
+      "axis": [
+        -0.19241,
+        -0.98131,
+        -0.0
+      ],
+      "joint": {
+        "type": "6dof",
+        "pos": [
+          -0.25,
+          1.14,
+          -0.0
+        ],
+        "x": [
+          -0.19241,
+          -0.98131,
+          -0.0
+        ],
+        "z": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "limits": {
+          "x": [
+            -70.0,
+            70.0
+          ],
+          "y": [
+            0.0,
+            0.0
+          ],
+          "z": [
+            -6.0,
+            145.0
+          ]
+        }
+      }
+    },
+    {
+      "bone": "upper_leg_l",
+      "parent": "pelvis",
+      "shape": "capsule",
+      "centre": [
+        -0.104,
+        0.71,
+        -0.0
+      ],
+      "mass": 7.7189,
+      "volume": 0.007719,
+      "radius": 0.082,
+      "height": 0.42008,
+      "axis": [
+        -0.01904,
+        -0.99982,
+        -0.0
+      ],
+      "joint": {
+        "type": "6dof",
+        "pos": [
+          -0.1,
+          0.92,
+          -0.0
+        ],
+        "x": [
+          -0.01904,
+          -0.99982,
+          -0.0
+        ],
+        "z": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "limits": {
+          "x": [
+            -40.0,
+            40.0
+          ],
+          "y": [
+            -25.0,
+            50.0
+          ],
+          "z": [
+            -25.0,
+            105.0
+          ]
+        }
+      }
+    },
+    {
+      "bone": "lower_leg_l",
+      "parent": "upper_leg_l",
+      "shape": "capsule",
+      "centre": [
+        -0.11,
+        0.3,
+        -0.0
+      ],
+      "mass": 5.1524,
+      "volume": 0.005152,
+      "radius": 0.068,
+      "height": 0.40002,
+      "axis": [
+        -0.01,
+        -0.99995,
+        -0.0
+      ],
+      "joint": {
+        "type": "6dof",
+        "pos": [
+          -0.108,
+          0.5,
+          -0.0
+        ],
+        "x": [
+          -0.01,
+          -0.99995,
+          -0.0
+        ],
+        "z": [
+          1.0,
+          0.0,
+          -0.0
+        ],
+        "limits": {
+          "x": [
+            -15.0,
+            15.0
+          ],
+          "y": [
+            0.0,
+            0.0
+          ],
+          "z": [
+            -150.0,
+            6.0
+          ]
+        }
+      }
+    }
+  ],
+  "face": {
+    "shapes": [
+      "brow_up",
+      "brow_down",
+      "eyes_wide",
+      "eyes_shut",
+      "mouth_smile",
+      "mouth_frown",
+      "jaw_open"
+    ],
+    "channels": [
+      {
+        "id": "brow",
+        "name": "Brows",
+        "neg": "brow_down",
+        "pos": "brow_up"
+      },
+      {
+        "id": "eyes",
+        "name": "Eyes",
+        "neg": "eyes_shut",
+        "pos": "eyes_wide"
+      },
+      {
+        "id": "mouth",
+        "name": "Mouth",
+        "neg": "mouth_frown",
+        "pos": "mouth_smile"
+      },
+      {
+        "id": "jaw",
+        "name": "Jaw",
+        "neg": "",
+        "pos": "jaw_open"
+      }
+    ]
+  }
+}

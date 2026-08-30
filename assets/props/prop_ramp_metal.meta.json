@@ -1,0 +1,22 @@
+{
+  "id": "prop_ramp_metal",
+  "display_name": "Steel Ramp",
+  "family": "ramp",
+  "mesh": "res://assets/props/prop_ramp_metal.glb",
+  "material": "metal",
+  "mass": 264.534,
+  "volume": 0.110223,
+  "density": 2400.0,
+  "tris": 16,
+  "size": [
+    1.8,
+    0.5,
+    1.2
+  ],
+  "half_height": 0.25,
+  "origin": "center",
+  "collision": {
+    "shape": "convex"
+  },
+  "notes": "15.5 deg plate ramp - hollow 20 mm shell"
+}

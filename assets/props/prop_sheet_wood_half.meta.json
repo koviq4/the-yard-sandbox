@@ -1,0 +1,27 @@
+{
+  "id": "prop_sheet_wood_half",
+  "display_name": "Half Plywood Sheet",
+  "family": "plank",
+  "mesh": "res://assets/props/prop_sheet_wood_half.glb",
+  "material": "wood",
+  "mass": 12.442,
+  "volume": 0.02592,
+  "density": 480.0,
+  "tris": 12,
+  "size": [
+    1.2,
+    0.018,
+    1.2
+  ],
+  "half_height": 0.009,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      1.2,
+      0.018,
+      1.2
+    ]
+  },
+  "notes": "solid sawn board"
+}

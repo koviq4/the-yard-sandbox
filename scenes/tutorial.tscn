@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://btutorial001"]
+
+[ext_resource type="Script" path="res://scripts/ui/tutorial.gd" id="1_tut"]
+
+; Almost empty for the same reason the other four panels are. It is a Node3D
+; rather than a plain Node so main.gd can hang it in the world beside the manual
+; and the spawn menu, and because it needs the whole scene tree - the live
+; ToolManager, the Grip Beam, the player, every prop in the yard - to see what
+; the player has actually done.
+
+[node name="Tutorial" type="Node3D"]
+script = ExtResource("1_tut")

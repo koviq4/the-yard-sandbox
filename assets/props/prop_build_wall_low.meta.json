@@ -1,0 +1,27 @@
+{
+  "id": "prop_build_wall_low",
+  "display_name": "Parapet Panel",
+  "family": "build",
+  "mesh": "res://assets/props/prop_build_wall_low.glb",
+  "material": "wood",
+  "mass": 83.619,
+  "volume": 0.174206,
+  "density": 480.0,
+  "tris": 108,
+  "size": [
+    2.0,
+    1.0,
+    0.25
+  ],
+  "half_height": 0.5,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      2.0,
+      1.0,
+      0.25
+    ]
+  },
+  "notes": "waist-high panel for balconies, bridge sides and yards"
+}

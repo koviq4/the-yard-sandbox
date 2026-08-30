@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+; THE THRUSTER FLAME (§3 "Thruster flame #ffb84a -> #f25c3d, with grey smoke
+; puffs"; §4 hands the range above glow_hdr_threshold 1.5 to "the Grip Beam,
+; tool zaps and thruster flames", which is this).
+;
+; It reuses tool_fx.gdshader rather than bringing a shader of its own, with ONE
+; difference from mat_tool_zap.tres: `tint` is WHITE, so the colour comes
+; entirely from VERTEX COLOUR. That is what lets a single material draw a flame
+; that runs #ffb84a at the throat to #f25c3d at the tip - the gradient IS the
+; effect, and a fixed tint could not express it. scripts/tools/thruster_fx.gd
+; writes the linear hexes and the brightness into COLOR per vertex.
+;
+; The blue channel of both flame hexes is starved (linear b = 0.069 and 0.047),
+; the same trick the zap and the beam play, so the flame can cross the glow
+; threshold on luminance while its blue stays far from 255 and hard rule 4's
+; pure white stays out of reach.
+
+[ext_resource type="Shader" path="res://assets/shaders/tool_fx.gdshader" id="1_toolfx"]
+
+[resource]
+resource_name = "mat_thruster_flame"
+render_priority = 3
+shader = ExtResource("1_toolfx")
+shader_parameter/tint = Vector3(1, 1, 1)

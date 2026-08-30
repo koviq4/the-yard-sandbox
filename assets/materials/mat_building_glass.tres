@@ -1,0 +1,28 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; WINDOW GLAZING in the white buildings' punched openings.
+;
+; §3 has no glass entry, so per §2 this is a SHADE OF AN EXISTING PALETTE
+; COLOUR rather than a new hue: pond water #4a7a8c at 0.85, i.e. rgb(63,104,119)
+; — a window reflecting the same demo-day sky the pond does.
+;
+; Two hard rules meet on this number and both were checked before it was picked:
+;   * §2.4's floor. A pane deep inside a 0.30 m reveal falls to about
+;     rgb(41,68,78) on sky ambient alone, which is clear of #1f2126 in every
+;     channel; a darker pane would not be.
+;   * It is NOT grey. critic_surfaces' wall classifier keeps near-neutral
+;     samples only (|g-r| <= 10 and b <= r+10) because it is measuring WALL, and
+;     glazing at b-r = 50 is correctly not wall. That is the honest reading:
+;     the relief this wave adds is measured on the concrete around the openings,
+;     not on the glass inside them.
+;
+; Opaque on purpose. §9 counts draw calls and a transparent pane on 60-odd
+; openings would put the whole facade in the alpha pass for a view of an
+; interior that is a solid wall 0.4 m behind it.
+
+[resource]
+resource_name = "mat_building_glass"
+albedo_color = Color(0.24706, 0.40784, 0.46667, 1)
+roughness = 0.45
+metallic = 0.0
+metallic_specular = 0.35

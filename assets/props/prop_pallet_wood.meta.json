@@ -1,0 +1,27 @@
+{
+  "id": "prop_pallet_wood",
+  "display_name": "Wooden Pallet",
+  "family": "crate",
+  "mesh": "res://assets/props/prop_pallet_wood.glb",
+  "material": "wood",
+  "mass": 24.0,
+  "volume": 0.05,
+  "density": 480.0,
+  "tris": 156,
+  "size": [
+    1.2,
+    0.134,
+    0.8
+  ],
+  "half_height": 0.067,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      1.2,
+      0.134,
+      0.8
+    ]
+  },
+  "notes": "3 bearers / 7 deck boards / 3 bottom boards"
+}

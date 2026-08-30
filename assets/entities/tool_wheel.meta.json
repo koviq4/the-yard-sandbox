@@ -1,0 +1,36 @@
+{
+  "id": "tool_wheel",
+  "display_name": "Wheel",
+  "mesh": "res://assets/entities/tool_wheel.glb",
+  "material": "rubber",
+  "mass": 35.726,
+  "tris": 964,
+  "size": [
+    0.204,
+    0.6,
+    0.59631
+  ],
+  "half_height": 0.3,
+  "origin": "center",
+  "collision": {
+    "shape": "cylinder",
+    "radius": 0.3,
+    "height": 0.16,
+    "rot": [
+      0.0,
+      0.0,
+      90.0
+    ]
+  },
+  "shared_materials": {
+    "metal": "res://assets/materials/mat_prop_metal.tres"
+  },
+  "mass_breakdown": [
+    "rubber 15.68 kg (0.01425 m3 solid)",
+    "metal 20.05 kg (0.00835 m3 solid)"
+  ],
+  "notes": "600 mm lugged tyre on a 6-spoke steel rim, rolls about local X",
+  "radius": 0.3,
+  "width": 0.16,
+  "axle_axis": "x"
+}

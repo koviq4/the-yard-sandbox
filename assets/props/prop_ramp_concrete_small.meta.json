@@ -1,0 +1,22 @@
+{
+  "id": "prop_ramp_concrete_small",
+  "display_name": "Small Concrete Wedge",
+  "family": "ramp",
+  "mesh": "res://assets/props/prop_ramp_concrete_small.glb",
+  "material": "concrete",
+  "mass": 190.0,
+  "volume": 0.1,
+  "density": 1900.0,
+  "tris": 8,
+  "size": [
+    1.0,
+    0.25,
+    0.8
+  ],
+  "half_height": 0.125,
+  "origin": "center",
+  "collision": {
+    "shape": "convex"
+  },
+  "notes": "14.0 deg slope, rises toward local +X"
+}

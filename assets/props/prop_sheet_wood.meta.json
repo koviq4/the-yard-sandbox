@@ -1,0 +1,27 @@
+{
+  "id": "prop_sheet_wood",
+  "display_name": "Plywood Sheet",
+  "family": "plank",
+  "mesh": "res://assets/props/prop_sheet_wood.glb",
+  "material": "wood",
+  "mass": 24.883,
+  "volume": 0.05184,
+  "density": 480.0,
+  "tris": 12,
+  "size": [
+    2.4,
+    0.018,
+    1.2
+  ],
+  "half_height": 0.009,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      2.4,
+      0.018,
+      1.2
+    ]
+  },
+  "notes": "full sheet - the big flat one, for walls and ramps"
+}

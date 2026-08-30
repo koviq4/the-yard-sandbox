@@ -1,0 +1,22 @@
+{
+  "id": "prop_wedge_metal_small",
+  "display_name": "Steel Chock",
+  "family": "ramp",
+  "mesh": "res://assets/props/prop_wedge_metal_small.glb",
+  "material": "metal",
+  "mass": 72.0,
+  "volume": 0.03,
+  "density": 2400.0,
+  "tris": 8,
+  "size": [
+    0.5,
+    0.3,
+    0.4
+  ],
+  "half_height": 0.15,
+  "origin": "center",
+  "collision": {
+    "shape": "convex"
+  },
+  "notes": "31.0 deg slope, rises toward local +X"
+}

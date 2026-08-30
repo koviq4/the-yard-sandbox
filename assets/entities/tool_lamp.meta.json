@@ -1,0 +1,48 @@
+{
+  "id": "tool_lamp",
+  "display_name": "Floodlight",
+  "mesh": "res://assets/entities/tool_lamp.glb",
+  "material": "metal",
+  "mass": 9.947,
+  "tris": 480,
+  "size": [
+    0.22,
+    0.174,
+    0.194
+  ],
+  "half_height": 0.087,
+  "origin": "center",
+  "collision": {
+    "shape": "box",
+    "size": [
+      0.22,
+      0.174,
+      0.194
+    ]
+  },
+  "shared_materials": {
+    "metal": "res://assets/materials/mat_prop_metal.tres"
+  },
+  "mass_breakdown": [
+    "metal 9.88 kg (0.00412 m3 solid)",
+    "lens 0.07 kg (0.00021 m3 solid)"
+  ],
+  "notes": "bolted foot at -X, throws its cone along +X; the light comes from LightPool, which caps the whole game (ART_DIRECTION \u00a74)",
+  "light_at": [
+    0.103,
+    0.0,
+    0.0
+  ],
+  "lens_local": [
+    0.108,
+    0.0,
+    0.0
+  ],
+  "lens_radius": 0.062,
+  "length": 0.22,
+  "surfaces": [
+    "metal",
+    "lens"
+  ],
+  "lit_surface": "lens"
+}

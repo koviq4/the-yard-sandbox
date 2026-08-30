@@ -1,0 +1,22 @@
+{
+  "id": "prop_build_ramp",
+  "display_name": "Build Ramp",
+  "family": "build",
+  "mesh": "res://assets/props/prop_build_ramp.glb",
+  "material": "concrete",
+  "mass": 608.383,
+  "volume": 0.320201,
+  "density": 1900.0,
+  "tris": 16,
+  "size": [
+    2.0,
+    1.0,
+    1.0
+  ],
+  "half_height": 0.5,
+  "origin": "center",
+  "collision": {
+    "shape": "convex"
+  },
+  "notes": "26.6 deg ramp, 2.00 m run for 1.00 m of rise \u2014 the stair flight's twin; 50 mm shell"
+}

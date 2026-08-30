@@ -1,0 +1,36 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+; The screenshot room's hanging lamp housing AND the white building's fluorescent
+; strips. ART_DIRECTION.md §4 tunes glow so that ONLY the Grip Beam, tool zaps
+; and thruster flames bloom, and §2.4's #f2f3f0 ceiling exempts nothing - not
+; even a light fixture.
+;
+; MEASURED BUDGET. This material is lit by the sky ambient like everything else,
+; which alone puts a white-albedo face at ~0.77 linear. The ceiling is 0.896
+; linear after the 0.7 tonemap exposure, i.e. 1.28 before it, so the emission has
+; only ~0.5 of headroom on a white housing. Two changes buy it back:
+;   * the housing albedo is the §3 trim grey #8a8d92, not white - a real fixture
+;     body is not white anyway - which frees ~0.55 of budget for the emission;
+;   * Yard.FIXTURE_LAYER keeps every light in the yard from illuminating the
+;     fixtures, so a bulb 0.2 m from its own housing no longer blasts it.
+; At energy 0.85 the face lands around #e6e6e6: obviously a lamp, comfortably
+; under the ceiling, and far below the 1.5 glow threshold. It used to run at 3.0
+; on a white albedo and clipped 7,667 px of one interior frame to #ffffff.
+;
+; specular_mode = 2 is SPECULAR_DISABLED, and it is load-bearing, not tidiness.
+; A fluorescent strip seen edge-on from 90 m across the plaza is one pixel tall,
+; i.e. a grazing view, where the Fresnel term goes to 1 and the surface returns
+; the whole sky IBL on top of its own emission - which clipped a single pixel of
+; two frames to #ffffff. A diffuser is matte anyway (roughness 0.9), so nothing
+; is lost. Every light in the yard is also barred from lighting it, see
+; Yard.FIXTURE_LAYER and the Sun's light_cull_mask.
+
+[resource]
+resource_name = "mat_lamp"
+albedo_color = Color(0.54118, 0.55294, 0.57255, 1)
+roughness = 0.9
+metallic = 0.0
+specular_mode = 2
+emission_enabled = true
+emission = Color(0.94118, 0.94902, 0.95686, 1)
+emission_energy_multiplier = 0.85

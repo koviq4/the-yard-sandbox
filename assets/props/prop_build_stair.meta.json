@@ -1,0 +1,128 @@
+{
+  "id": "prop_build_stair",
+  "display_name": "Stair Flight",
+  "family": "build",
+  "mesh": "res://assets/props/prop_build_stair.glb",
+  "material": "wood",
+  "mass": 82.56,
+  "volume": 0.172,
+  "density": 480.0,
+  "tris": 112,
+  "size": [
+    2.0,
+    1.0,
+    1.0
+  ],
+  "half_height": 0.5,
+  "origin": "center",
+  "collision": {
+    "shape": "compound",
+    "parts": [
+      {
+        "shape": "box",
+        "size": [
+          0.25,
+          0.125,
+          1.0
+        ],
+        "offset": [
+          -0.875,
+          -0.4375,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.25,
+          0.25,
+          1.0
+        ],
+        "offset": [
+          -0.625,
+          -0.375,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.25,
+          0.375,
+          1.0
+        ],
+        "offset": [
+          -0.375,
+          -0.3125,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.25,
+          0.5,
+          1.0
+        ],
+        "offset": [
+          -0.125,
+          -0.25,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.25,
+          0.625,
+          1.0
+        ],
+        "offset": [
+          0.125,
+          -0.1875,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.25,
+          0.75,
+          1.0
+        ],
+        "offset": [
+          0.375,
+          -0.125,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.25,
+          0.875,
+          1.0
+        ],
+        "offset": [
+          0.625,
+          -0.0625,
+          -0.0
+        ]
+      },
+      {
+        "shape": "box",
+        "size": [
+          0.25,
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0.875,
+          0.0,
+          -0.0
+        ]
+      }
+    ]
+  },
+  "notes": "8 steps, 250 mm going x 125 mm rise, on two closed strings; 2.00 m run for 1.00 m of rise"
+}

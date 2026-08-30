@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://bcontrolscard1"]
+
+[ext_resource type="Script" path="res://scripts/ui/controls_card.gd" id="1_card"]
+
+; DELIBERATELY ALMOST EMPTY, like scenes/help_screen.tscn, scenes/spawn_menu.tscn
+; and scenes/context_menu.tscn: every rect, colour and type size on this card is
+; a tuned number that belongs next to the paragraph explaining it, and every word
+; on it is content that belongs in a reviewable function, not serialised into a
+; node tree. The CanvasLayer and the drawn Control are built in
+; scripts/ui/controls_card.gd::_ready().
+
+[node name="ControlsCard" type="Node"]
+script = ExtResource("1_card")
