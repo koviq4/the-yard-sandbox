@@ -267,3 +267,8 @@ MCP-capable agent, ignore the file or delete it.
 - No Facepunch or Valve names, models, textures, maps, sounds, or UI art are used
   anywhere. The resemblance is to the *genre*, not to any asset.
 - Screenshots in `docs/` are captured from the running game.
+
+## License
+
+[MIT](LICENSE) — do what you like with it, including in commercial projects.
+Keep the copyright notice and you're done.
